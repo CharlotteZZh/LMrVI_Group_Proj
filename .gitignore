@@ -19,3 +19,8 @@ results/*/*_pilot.*
 
 # LMrVI experiment outputs (fits, split tables; kept locally)
 LMrVI_code/outputs/
+
+# Person C: copied inputs and caches made by run_analysis.py
+C_code/inputs_A/
+C_code/inputs_B/
+C_code/.cache/
