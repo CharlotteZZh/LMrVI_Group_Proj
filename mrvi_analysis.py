@@ -229,7 +229,7 @@ def umap_on_u(adata: ad.AnnData, model_dir: Path) -> np.ndarray:
 
 
 def plot_umaps(xy: np.ndarray, split: pd.DataFrame, cell_type: pd.Series, ok: np.ndarray,
-               name: str, path: Path) -> None:
+               name: str, path: Path, title: str | None = None) -> None:
     fig, axes = plt.subplots(1, 4, figsize=(17, 4.6), constrained_layout=True)
     order = np.random.default_rng(SEED).permutation(len(xy))  # random draw order, no overplot bias
 
@@ -263,13 +263,13 @@ def plot_umaps(xy: np.ndarray, split: pd.DataFrame, cell_type: pd.Series, ok: np
         ax.set_xticks([]), ax.set_yticks([])
         for s in ax.spines.values():
             s.set_visible(False)
-    fig.suptitle(f"MrVI post-hoc split on {name}.h5ad (each panel has its own colour scale)",
+    fig.suptitle(title or f"MrVI post-hoc split on {name}.h5ad (each panel has its own colour scale)",
                  x=0.01, ha="left", fontsize=11, color=TEXT)
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
 
-def plot_celltypes(summary: pd.DataFrame, path: Path) -> None:
+def plot_celltypes(summary: pd.DataFrame, path: Path, title: str | None = None) -> None:
     s = summary[summary["n_cells"] >= MIN_CELLS_TYPE].sort_values("share_time")
     fig, ax = plt.subplots(figsize=(7.5, 0.28 * len(s) + 1.4), constrained_layout=True)
     left = np.zeros(len(s))
@@ -288,7 +288,7 @@ def plot_celltypes(summary: pd.DataFrame, path: Path) -> None:
     for sp in ["top", "right", "left"]:
         ax.spines[sp].set_visible(False)
     ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), frameon=False, fontsize=8)
-    ax.set_title(f"Mean MrVI shares by cell type (types with ≥{MIN_CELLS_TYPE} cells; sorted by time share)",
+    ax.set_title(title or f"Mean MrVI shares by cell type (types with ≥{MIN_CELLS_TYPE} cells; sorted by time share)",
                  loc="left", fontsize=10, color=TEXT, pad=22)
     fig.savefig(path, dpi=200)
     plt.close(fig)

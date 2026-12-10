@@ -16,3 +16,6 @@ __pycache__/
 results/models/
 results/logs/
 results/*/*_pilot.*
+
+# LMrVI experiment outputs (fits, split tables; kept locally)
+LMrVI_code/outputs/
