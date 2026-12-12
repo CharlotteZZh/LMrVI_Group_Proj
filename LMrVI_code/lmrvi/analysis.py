@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from numbers import Real
 from pathlib import Path
 from typing import Any
 
@@ -385,8 +386,9 @@ def _decode_mixture(
 def predict_heldout(
     model: Any,
     donor: Any,
-    day: Any,
+    day: Any = None,
     *,
+    elapsed_days: float | None = None,
     cell_type_key: str = "cell_type",
     baseline_indices: Any = None,
     library_size: float = 10_000,
@@ -397,9 +399,11 @@ def predict_heldout(
     """Predict an unseen donor/day from that donor's *training baseline* cells.
 
     Keep each selected baseline cell's posterior-mean ``u`` and evaluate
-    ``z_base+a+b`` at the requested known donor/day categories. ``c`` is forced
-    to zero because no embedding was learned for the held-out sample. An unseen
-    donor, unseen day category, or already-trained donor/day pair is rejected.
+    ``z_base+a+b`` at the target time, with ``c`` set to zero. Discrete time
+    requires a fitted day label. Linear time also accepts a new label with an
+    inferable time, or numeric ``elapsed_days`` measured from baseline. Supply
+    a label with ``elapsed_days`` to identify a new visit whose label lacks a
+    numeric time. An unseen donor or a donor/time present in training is rejected.
     ``baseline_indices``, if supplied, are unique positional indices into the
     registered training AnnData and every selected cell must be that donor's
     baseline cell. No target expression, pool, library size, or cell-type
@@ -432,9 +436,35 @@ def predict_heldout(
     _, sample_donors, sample_days = _sample_grid(model)
     donors = _category_names(model, "donor_names_")
     days = _category_names(model, "day_names_")
-    donor_code = _lookup_category(donors, donor, "donor")
-    day_code = _lookup_category(days, day, "day")
-    if np.any((sample_donors == donor_code) & (sample_days == day_code)):
+    donor_code = _lookup_category(donors, str(donor), "donor")
+    donor_days = sample_days[sample_donors == donor_code]
+    if day is None and elapsed_days is None:
+        raise ValueError("Provide a target day label or elapsed_days.")
+    target_day = str(day) if day is not None else None
+    target_elapsed = None
+    if getattr(model, "time_mode_", "discrete") == "linear":
+        day_code = days.get_loc(target_day) if target_day in days else None
+        if elapsed_days is None:
+            target_elapsed = model._elapsed_day(target_day)
+        else:
+            if isinstance(elapsed_days, (bool, np.bool_)) or not isinstance(elapsed_days, Real):
+                raise TypeError("elapsed_days must be a finite numeric scalar.")
+            target_elapsed = float(elapsed_days)
+            if not np.isfinite(target_elapsed) or abs(target_elapsed) > np.finfo(np.float32).max:
+                raise ValueError("elapsed_days must be finite in float32.")
+        fitted_times = np.asarray(model.day_elapsed_, dtype=np.float32)
+        target_time = np.float32(target_elapsed)
+        if day_code is not None and fitted_times[day_code] != target_time:
+            raise ValueError("elapsed_days must match the fitted time for the supplied day label.")
+        in_training = np.any(fitted_times[donor_days] == target_time)
+        if target_day is None:
+            target_day = target_elapsed
+    else:
+        if elapsed_days is not None:
+            raise ValueError("elapsed_days is available only with time_mode='linear'.")
+        day_code = _lookup_category(days, target_day, "day")
+        in_training = np.any(donor_days == day_code)
+    if in_training:
         raise ValueError("The requested donor x day pair was present in training; it is not held out.")
     baseline_code = int(model.baseline_day_code_)
     if baseline_code < 0 or baseline_code >= len(days):
@@ -444,7 +474,8 @@ def predict_heldout(
     for key in (model.donor_key_, model.day_key_, cell_type_key):
         if key not in obs:
             raise KeyError(f"The registered training metadata are missing {key!r}.")
-    eligible = obs[model.donor_key_].eq(donors[donor_code]) & obs[model.day_key_].eq(baseline_day)
+    eligible = (obs[model.donor_key_].astype(str).eq(donors[donor_code])
+                & obs[model.day_key_].astype(str).eq(baseline_day))
     selected = (
         np.flatnonzero(eligible.to_numpy()) if baseline_indices is None
         else _resolve_indices(baseline_indices, model.adata.n_obs, name="baseline_indices")
@@ -473,9 +504,12 @@ def predict_heldout(
         if u.ndim != 2 or len(u) != len(block) or not np.isfinite(u).all():
             raise ValueError("The model returned invalid baseline posterior-mean u representations.")
         donor_column = np.full(len(block), donor_code, dtype=np.int64)
+        target_args = (
+            {"day_codes": np.full(len(block), day_code, dtype=np.int64)}
+            if target_elapsed is None else {"elapsed_days": target_elapsed}
+        )
         target = _component_arrays(model.get_components(
-            u, donor_column, np.full(len(block), day_code, dtype=np.int64),
-            sample_codes=None, include_specific=False,
+            u, donor_column, sample_codes=None, include_specific=False, **target_args,
         ), len(block))
         baseline = _component_arrays(model.get_components(
             u, donor_column, np.full(len(block), baseline_code, dtype=np.int64),
@@ -497,7 +531,7 @@ def predict_heldout(
     predicted_baseline = baseline_totals / counts[:, None]
     table = pd.DataFrame({
         "donor": np.repeat(donors[donor_code], len(cell_types) * n_genes),
-        "day": np.repeat(days[day_code], len(cell_types) * n_genes),
+        "day": np.repeat(target_day, len(cell_types) * n_genes),
         "cell_type": np.repeat(cell_types.to_numpy(), n_genes),
         "gene": np.tile(model.adata.var_names.to_numpy(), len(cell_types)),
         "predicted_expression": predicted.reshape(-1),
@@ -506,8 +540,11 @@ def predict_heldout(
         "n_baseline_cells": np.repeat(counts, n_genes),
         "library_size": library_size,
     })
+    prediction_target = {"donor": donors[donor_code], "day": target_day}
+    if target_elapsed is not None:
+        prediction_target["elapsed_days"] = target_elapsed
     table.attrs = {
-        "prediction_target": {"donor": donors[donor_code], "day": days[day_code]},
+        "prediction_target": prediction_target,
         "baseline_day": baseline_day,
         "specific_component": "c=0 for target and predicted baseline",
         "expression_convention": "mean normalized expected counts per selected training baseline cell within cell type",

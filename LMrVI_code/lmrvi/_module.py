@@ -1,7 +1,7 @@
 """Longitudinal residuals for the JAX MrVI implementation in scvi-tools 1.3.3.
 
 The counts encoder, batch-aware decoder, priors and base loss are inherited from
-MrVI. Only the sample-to-latent residual is decomposed, with one extra penalty.
+MrVI. The sample-to-latent residual has donor, shared visit, and specific effects.
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ from scvi.module.base import flax_configure
 class LongitudinalEncoderUZ(nn.Module):
     """Project ``u`` and add donor, day and donor-by-day-specific effects.
 
-    Three independent copies of the original attention block condition on three
-    independent embedding tables. The day effect is exactly zero at baseline.
+    The shared day effect uses a visit embedding or a learned slope in elapsed
+    time. Both forms are exactly zero at baseline.
     ``sample_index=None`` omits the specific effect for an unseen combination.
     """
 
@@ -53,6 +53,8 @@ class LongitudinalEncoderUZ(nn.Module):
     training: bool | None = None
     activation: object = nn.gelu
     disable_specific: bool = False
+    time_mode: str = "discrete"
+    day_elapsed: tuple[float, ...] = ()
 
     def setup(self):
         if not self.use_map:
@@ -62,14 +64,16 @@ class LongitudinalEncoderUZ(nn.Module):
         self.donor_embedding = nn.Embed(
             self.n_donor, self.n_latent_sample, embedding_init=embedding_init,
         )
-        self.day_embedding = nn.Embed(
-            self.n_day, self.n_latent_sample, embedding_init=embedding_init,
-        )
+        if self.time_mode == "discrete":
+            self.day_embedding = nn.Embed(
+                self.n_day, self.n_latent_sample, embedding_init=embedding_init,
+            )
         self.specific_embedding = nn.Embed(
             self.n_sample, self.n_latent_sample, embedding_init=embedding_init,
         )
         self.donor_embedding_ln = nn.LayerNorm()
-        self.day_embedding_ln = nn.LayerNorm()
+        if self.time_mode == "discrete":
+            self.day_embedding_ln = nn.LayerNorm()
         self.specific_embedding_ln = nn.LayerNorm()
         attention_kwargs = dict(
             query_dim=self.n_latent,
@@ -84,7 +88,15 @@ class LongitudinalEncoderUZ(nn.Module):
             activation=self.activation,
         )
         self.donor_attention = AttentionBlock(**attention_kwargs)
-        self.day_attention = AttentionBlock(**attention_kwargs)
+        if self.time_mode == "discrete":
+            self.day_attention = AttentionBlock(**attention_kwargs)
+        else:
+            slope_layers = []
+            for _ in range(self.n_layers):
+                slope_layers.extend((nn.Dense(self.n_hidden), self.activation))
+            # Start at zero shift even when elapsed days are large.
+            slope_layers.append(nn.Dense(self.n_latent, kernel_init=nn.initializers.zeros))
+            self.day_slope = nn.Sequential(slope_layers)
         self.specific_attention = AttentionBlock(**attention_kwargs)
         self.base_projection = (
             nn.Dense(self.n_latent) if self.n_latent_u is not None else None
@@ -97,31 +109,58 @@ class LongitudinalEncoderUZ(nn.Module):
             descriptor = jnp.broadcast_to(descriptor, u.shape[:-1] + (self.n_latent_sample,))
         return attention(query_embed=u, kv_embed=descriptor, training=training)
 
+    def _discrete_day_effect(self, u, day_index, training):
+        shift = self._effect(
+            u, day_index, self.day_embedding,
+            self.day_embedding_ln, self.day_attention, training,
+        )
+        # Gate the final network output so the baseline is exactly zero.
+        return jnp.where((day_index != self.baseline_day_code)[..., None], shift, 0.0)
+
+    def temporal_roughness(self, u):
+        """Mean squared shift difference per elapsed day at fixed cell states."""
+        if self.n_day < 2:
+            return jnp.zeros((), dtype=u.dtype)
+        u_stop = u if not self.stop_gradients else jax.lax.stop_gradient(u)
+        u_normalized = self.u_ln(u_stop)
+        ordered_codes = sorted(range(self.n_day), key=self.day_elapsed.__getitem__)
+        elapsed = jnp.asarray([self.day_elapsed[code] for code in ordered_codes], dtype=u.dtype)
+        day_index = jnp.tile(jnp.asarray(ordered_codes, dtype=jnp.int32), u.shape[-2])
+        repeated_u = jnp.repeat(u_normalized, self.n_day, axis=-2)
+        shifts = self._discrete_day_effect(repeated_u, day_index, training=False)
+        shifts = shifts.reshape(u.shape[:-1] + (self.n_day, self.n_latent))
+        differences = jnp.diff(shifts, axis=-2)
+        return jnp.mean(jnp.sum(jnp.square(differences), axis=-1) / jnp.diff(elapsed))
+
     def components(
         self,
         u,
         donor_index,
-        day_index,
+        day_index=None,
         sample_index=None,
         include_specific=True,
         training=None,
+        *,
+        elapsed_days=None,
     ):
-        """Evaluate components at fixed u; IDs refer to the fitted category maps."""
+        """Evaluate components at fixed u and fitted IDs or numeric elapsed days."""
         training = nn.merge_param("training", self.training, training)
         donor_index = jnp.asarray(donor_index, dtype=jnp.int32).reshape(-1)
-        day_index = jnp.asarray(day_index, dtype=jnp.int32).reshape(-1)
         u_stop = u if not self.stop_gradients else jax.lax.stop_gradient(u)
         u_normalized = self.u_ln(u_stop)
         a = self._effect(
             u_normalized, donor_index, self.donor_embedding,
             self.donor_embedding_ln, self.donor_attention, training,
         )
-        b_raw = self._effect(
-            u_normalized, day_index, self.day_embedding,
-            self.day_embedding_ln, self.day_attention, training,
-        )
-        # Gate the final network output, since a zero embedding alone is not enough.
-        b = jnp.where((day_index != self.baseline_day_code)[..., None], b_raw, 0.0)
+        if self.time_mode == "linear":
+            if elapsed_days is None:
+                day_index = jnp.asarray(day_index, dtype=jnp.int32).reshape(-1)
+                elapsed_days = jnp.asarray(self.day_elapsed, dtype=u.dtype)[day_index]
+            times = jnp.asarray(elapsed_days, dtype=u.dtype).reshape(-1, 1)
+            b = times * self.day_slope(u_normalized)
+        else:
+            day_index = jnp.asarray(day_index, dtype=jnp.int32).reshape(-1)
+            b = self._discrete_day_effect(u_normalized, day_index, training)
         c = jnp.zeros_like(a)
         if sample_index is not None:
             sample_index = jnp.asarray(sample_index, dtype=jnp.int32).reshape(-1)
@@ -156,6 +195,9 @@ class LMRVAE(MRVAE):
     baseline_day_code: int = 0
     specific_penalty: float = 1.0
     disable_specific: bool = False
+    time_mode: str = "discrete"
+    day_elapsed: tuple[float, ...] = ()
+    temporal_penalty: float = 0.0
 
     def setup(self):
         # This follows MRVAE.setup (scvi-tools 1.3.3) and substitutes qz at creation.
@@ -185,6 +227,8 @@ class LMRVAE(MRVAE):
             baseline_day_code=self.baseline_day_code,
             n_latent_u=n_latent_u,
             disable_specific=self.disable_specific,
+            time_mode=self.time_mode,
+            day_elapsed=self.day_elapsed,
             **qz_kwargs,
         )
         self.qu = EncoderXU(
@@ -228,11 +272,15 @@ class LMRVAE(MRVAE):
         )
         squared_norm = jnp.mean(jnp.sum(jnp.square(inference_outputs["c"]), axis=-1))
         penalty = self.specific_penalty * squared_norm
-        return original.replace(
-            loss=original.loss + penalty,
-            extra_metrics={
-                **original.extra_metrics,
-                "specific_squared_norm": squared_norm,
-                "specific_penalty": penalty,
-            },
-        )
+        loss = original.loss + penalty
+        metrics = {
+            **original.extra_metrics,
+            "specific_squared_norm": squared_norm,
+            "specific_penalty": penalty,
+        }
+        if self.temporal_penalty:
+            roughness = self.qz.temporal_roughness(inference_outputs["u"])
+            weighted_roughness = self.temporal_penalty * roughness
+            loss += weighted_roughness
+            metrics.update(temporal_roughness=roughness, temporal_penalty=weighted_roughness)
+        return original.replace(loss=loss, extra_metrics=metrics)
