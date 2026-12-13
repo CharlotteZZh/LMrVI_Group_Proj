@@ -18,11 +18,11 @@ from .data import file_sha256, training_fingerprint, validate_training_data
 from .model import LMrVI
 
 
-# The original runner used a checksum of its complete source, including the
-# checkpoint writer. Its training steps and settings are unchanged by the
-# history-metadata fix, so those exact fits remain compatible.
-_RUNNER_BEFORE_HISTORY_FIX = "243eacf8dec09c965cf57f72d25c30724db9dcf6cd690f675e9d34c3bef22e0f"
-_RUNNER_BEFORE_ABLATION = "6bfc4b8b4b275f885d9ab0a809df5927eb28e7dc1b27d68f5c82d70934efec73"
+# Existing checkpoints used a combined hash of the wrapper, module, and runner.
+# The default discrete fit can load their parameters with the same settings.
+_IMPLEMENTATION_BEFORE_TIME = "feeb6c7c0dba6f27c2f2b8bab182712b0990e3071f5a91d2274fe7c9941fa46b"
+_IMPLEMENTATION_BEFORE_HISTORY_FIX = "e2d5b8c3b791ee608781ec108e4f668f6a9ff1b98089a21e33dec289bf5c1cd0"
+_IMPLEMENTATION_BEFORE_ABLATION = "192b0a4518ac279926c0dd7fe1b108727a1733695ddf5f95da3c8fa87009d6a9"
 
 
 def _checkpoint_dir(run_dir, epoch):
@@ -89,27 +89,37 @@ def fit_model(
     vanilla=False,
     disable_specific=False,
     save_epochs=(),
+    time_mode="discrete",
+    time_key=None,
+    temporal_penalty=0.0,
 ):
     """Fit train-only cells and save exact intermediate epochs from the same fit."""
     if epochs < 1 or batch_size < 1 or any(not 1 <= epoch <= epochs for epoch in save_epochs):
         raise ValueError("Epochs, batch size, and checkpoint epochs must be in range.")
     if vanilla and disable_specific:
         raise ValueError("The c=0 ablation is defined only for LMrVI.")
+    time_options = {}
+    if time_mode != "discrete" or time_key is not None or temporal_penalty != 0.0:
+        if vanilla:
+            raise ValueError("Time-aware settings are defined only for LMrVI.")
+        time_options = {
+            "time_mode": time_mode,
+            "time_key": time_key,
+            "temporal_penalty": float(temporal_penalty),
+        }
     validate_training_data(adata, baseline_day=baseline_day)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     model_class = MRVI if vanilla else LMrVI
     model_dir = Path(__file__).parent
     model_hash = hashlib.sha256()
-    for name in ("model.py", "_module.py"):
+    for name in ("model.py", "_module.py", "experiments.py"):
         model_hash.update(file_sha256(model_dir / name).encode())
     previous_hashes = []
-    if not disable_specific:
-        for runner in (_RUNNER_BEFORE_HISTORY_FIX, _RUNNER_BEFORE_ABLATION):
-            previous_hash = model_hash.copy()
-            previous_hash.update(runner.encode())
-            previous_hashes.append(previous_hash.hexdigest())
-    model_hash.update(file_sha256(model_dir / "experiments.py").encode())
+    if not time_options:
+        previous_hashes.append(_IMPLEMENTATION_BEFORE_TIME)
+        if not disable_specific:
+            previous_hashes.extend((_IMPLEMENTATION_BEFORE_HISTORY_FIX, _IMPLEMENTATION_BEFORE_ABLATION))
     requested_epochs = frozenset(save_epochs) | {epochs}
     config = {
         "model": model_class.__name__,
@@ -125,6 +135,7 @@ def fit_model(
         "baseline_day": baseline_day,
         "checkpoint_epochs": sorted(requested_epochs),
         "n_train_cells": adata.n_obs,
+        **time_options,
     }
     if disable_specific:
         config["disable_specific"] = True
@@ -146,7 +157,7 @@ def fit_model(
     scvi.settings.seed = seed
     model = model_class(data) if vanilla else model_class(
         data, baseline_day=baseline_day, specific_penalty=specific_penalty,
-        disable_specific=disable_specific,
+        disable_specific=disable_specific, **time_options,
     )
     callback = _SaveEpochs(model, run_dir, requested_epochs - {epochs})
     print(f"Fitting {model_class.__name__} on {adata.n_obs:,} cells for {epochs} epochs", flush=True)
