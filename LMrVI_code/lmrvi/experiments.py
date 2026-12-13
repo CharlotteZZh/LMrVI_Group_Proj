@@ -92,6 +92,7 @@ def fit_model(
     time_mode="discrete",
     time_key=None,
     temporal_penalty=0.0,
+    walk_penalty=0.0,
 ):
     """Fit train-only cells and save exact intermediate epochs from the same fit."""
     if epochs < 1 or batch_size < 1 or any(not 1 <= epoch <= epochs for epoch in save_epochs):
@@ -99,7 +100,7 @@ def fit_model(
     if vanilla and disable_specific:
         raise ValueError("The c=0 ablation is defined only for LMrVI.")
     time_options = {}
-    if time_mode != "discrete" or time_key is not None or temporal_penalty != 0.0:
+    if time_mode != "discrete" or time_key is not None or temporal_penalty != 0.0 or walk_penalty != 0.0:
         if vanilla:
             raise ValueError("Time-aware settings are defined only for LMrVI.")
         time_options = {
@@ -107,6 +108,8 @@ def fit_model(
             "time_key": time_key,
             "temporal_penalty": float(temporal_penalty),
         }
+        if walk_penalty:
+            time_options["walk_penalty"] = float(walk_penalty)
     validate_training_data(adata, baseline_day=baseline_day)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)

@@ -12,7 +12,7 @@ import flax.linen as nn
 import jax
 import jax.numpy as jnp
 
-from scvi import settings
+from scvi import REGISTRY_KEYS, settings
 from scvi.external.mrvi._components import AttentionBlock
 from scvi.external.mrvi._module import (
     DEFAULT_PX_KWARGS,
@@ -64,7 +64,7 @@ class LongitudinalEncoderUZ(nn.Module):
         self.donor_embedding = nn.Embed(
             self.n_donor, self.n_latent_sample, embedding_init=embedding_init,
         )
-        if self.time_mode == "discrete":
+        if self.time_mode != "linear":
             self.day_embedding = nn.Embed(
                 self.n_day, self.n_latent_sample, embedding_init=embedding_init,
             )
@@ -72,7 +72,7 @@ class LongitudinalEncoderUZ(nn.Module):
             self.n_sample, self.n_latent_sample, embedding_init=embedding_init,
         )
         self.donor_embedding_ln = nn.LayerNorm()
-        if self.time_mode == "discrete":
+        if self.time_mode != "linear":
             self.day_embedding_ln = nn.LayerNorm()
         self.specific_embedding_ln = nn.LayerNorm()
         attention_kwargs = dict(
@@ -88,7 +88,7 @@ class LongitudinalEncoderUZ(nn.Module):
             activation=self.activation,
         )
         self.donor_attention = AttentionBlock(**attention_kwargs)
-        if self.time_mode == "discrete":
+        if self.time_mode != "linear":
             self.day_attention = AttentionBlock(**attention_kwargs)
         else:
             slope_layers = []
@@ -132,6 +132,39 @@ class LongitudinalEncoderUZ(nn.Module):
         differences = jnp.diff(shifts, axis=-2)
         return jnp.mean(jnp.sum(jnp.square(differences), axis=-1) / jnp.diff(elapsed))
 
+    def specific_walk_roughness(self, u, sample_index):
+        """Random-walk penalty on each patient's c: consecutive visits of the
+        cell's own patient should differ little, per elapsed day, at fixed u."""
+        order = {}
+        for s, (d, t) in enumerate(zip(self.sample_donor_codes, self.sample_day_codes)):
+            order.setdefault(d, []).append((self.day_elapsed[t], s))
+        k = max(len(v) for v in order.values())
+        if k < 2:
+            return jnp.zeros((), dtype=u.dtype)
+        table, times, valid = [], [], []
+        for d in range(self.n_donor):
+            visits = sorted(order.get(d, []))
+            pad = k - len(visits)
+            table.append([s for _, s in visits] + [0] * pad)
+            times.append([t for t, _ in visits] + [0.0] * pad)
+            valid.append([True] * len(visits) + [False] * pad)
+        table, times, valid = (jnp.asarray(x) for x in (table, times, valid))
+        u2 = u.reshape(-1, u.shape[-1])
+        u_stop = u2 if not self.stop_gradients else jax.lax.stop_gradient(u2)
+        u_normalized = self.u_ln(u_stop)
+        donor = jnp.asarray(self.sample_donor_codes, dtype=jnp.int32)[
+            jnp.asarray(sample_index, dtype=jnp.int32).reshape(-1)]
+        donor = jnp.broadcast_to(donor, (u2.shape[0] // donor.shape[0], donor.shape[0])).reshape(-1)
+        seq = table[donor]                                   # (cells, k) sample codes in time order
+        c = self._effect(
+            jnp.repeat(u_normalized, k, axis=0), seq.reshape(-1), self.specific_embedding,
+            self.specific_embedding_ln, self.specific_attention, False,
+        ).reshape(u2.shape[0], k, -1)
+        pair = valid[donor][:, 1:] & valid[donor][:, :-1]
+        gap = jnp.where(pair, jnp.diff(times[donor], axis=1), 1.0)
+        rough = jnp.sum(jnp.square(jnp.diff(c, axis=1)), axis=-1) / gap
+        return jnp.sum(jnp.where(pair, rough, 0.0)) / jnp.maximum(pair.sum(), 1)
+
     def components(
         self,
         u,
@@ -158,6 +191,18 @@ class LongitudinalEncoderUZ(nn.Module):
                 elapsed_days = jnp.asarray(self.day_elapsed, dtype=u.dtype)[day_index]
             times = jnp.asarray(elapsed_days, dtype=u.dtype).reshape(-1, 1)
             b = times * self.day_slope(u_normalized)
+        elif elapsed_days is not None:
+            # Interpolate mode: blend the learned effects of the two fitted days
+            # that bracket the requested time, in proportion to elapsed days.
+            order = sorted(range(self.n_day), key=self.day_elapsed.__getitem__)
+            grid = jnp.asarray([self.day_elapsed[k] for k in order], dtype=u.dtype)
+            codes = jnp.asarray(order, dtype=jnp.int32)
+            times = jnp.asarray(elapsed_days, dtype=u.dtype).reshape(-1)
+            left = jnp.clip(jnp.searchsorted(grid, times, side="right") - 1, 0, self.n_day - 2)
+            weight = ((times - grid[left]) / (grid[left + 1] - grid[left]))[:, None]
+            b_left = self._discrete_day_effect(u_normalized, codes[left], training)
+            b_right = self._discrete_day_effect(u_normalized, codes[left + 1], training)
+            b = (1 - weight) * b_left + weight * b_right
         else:
             day_index = jnp.asarray(day_index, dtype=jnp.int32).reshape(-1)
             b = self._discrete_day_effect(u_normalized, day_index, training)
@@ -198,6 +243,7 @@ class LMRVAE(MRVAE):
     time_mode: str = "discrete"
     day_elapsed: tuple[float, ...] = ()
     temporal_penalty: float = 0.0
+    walk_penalty: float = 0.0
 
     def setup(self):
         # This follows MRVAE.setup (scvi-tools 1.3.3) and substitutes qz at creation.
@@ -283,4 +329,9 @@ class LMRVAE(MRVAE):
             weighted_roughness = self.temporal_penalty * roughness
             loss += weighted_roughness
             metrics.update(temporal_roughness=roughness, temporal_penalty=weighted_roughness)
+        if self.walk_penalty:
+            walk = self.qz.specific_walk_roughness(
+                inference_outputs["u"], tensors[REGISTRY_KEYS.SAMPLE_KEY])
+            loss += self.walk_penalty * walk
+            metrics.update(walk_roughness=walk, walk_penalty=self.walk_penalty * walk)
         return original.replace(loss=loss, extra_metrics=metrics)

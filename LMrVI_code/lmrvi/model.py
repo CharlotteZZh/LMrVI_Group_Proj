@@ -85,16 +85,17 @@ class LMrVI(MRVI):
         time_mode="discrete",
         temporal_penalty=0.0,
         time_key=None,
+        walk_penalty=0.0,
         **model_kwargs,
     ):
         if not np.isfinite(specific_penalty) or specific_penalty < 0:
             raise ValueError("specific_penalty must be finite and nonnegative.")
-        if time_mode not in ("discrete", "linear"):
-            raise ValueError("time_mode must be 'discrete' or 'linear'.")
+        if time_mode not in ("discrete", "linear", "interpolate"):
+            raise ValueError("time_mode must be 'discrete', 'linear' or 'interpolate'.")
         if not np.isfinite(temporal_penalty) or temporal_penalty < 0:
             raise ValueError("temporal_penalty must be finite and nonnegative.")
         if time_mode == "linear" and temporal_penalty > 0:
-            raise ValueError("temporal_penalty applies only to time_mode='discrete'.")
+            raise ValueError("temporal_penalty applies only to day-embedding time modes.")
         if not (model_kwargs.get("qz_kwargs") or {}).get("use_map", True):
             raise ValueError("LMrVI currently requires qz_kwargs['use_map']=True.")
         super().__init__(adata, **model_kwargs)
@@ -116,7 +117,7 @@ class LMrVI(MRVI):
         self.temporal_penalty_ = float(temporal_penalty)
         self.day_elapsed_ = None
         self.baseline_time_ = None
-        if time_mode == "linear" or temporal_penalty > 0 or time_key is not None:
+        if time_mode != "discrete" or temporal_penalty > 0 or walk_penalty > 0 or time_key is not None:
             times = _day_time_mapping(adata.obs, day_key, time_key)
             self.baseline_time_ = float(times.loc[self.baseline_day_])
             self.day_elapsed_ = _checked_elapsed_days(
@@ -158,6 +159,7 @@ class LMrVI(MRVI):
             disable_specific=bool(disable_specific),
             time_mode=self.time_mode_,
             temporal_penalty=self.temporal_penalty_,
+            walk_penalty=float(walk_penalty),
             day_elapsed=() if self.day_elapsed_ is None else tuple(self.day_elapsed_.tolist()),
             **model_kwargs,
         )
@@ -216,9 +218,13 @@ class LMrVI(MRVI):
         if elapsed_days is None:
             day_codes = checked_codes(day_codes, len(self.day_names_), "day_codes")
         else:
-            if self.time_mode_ != "linear":
-                raise ValueError("elapsed_days requires time_mode='linear'.")
+            if self.time_mode_ == "discrete":
+                raise ValueError("elapsed_days requires time_mode='linear' or 'interpolate'.")
             elapsed_days = _checked_elapsed_days(elapsed_days)
+            if self.time_mode_ == "interpolate" and (
+                elapsed_days.min() < self.day_elapsed_.min() or elapsed_days.max() > self.day_elapsed_.max()
+            ):
+                raise ValueError("Interpolate mode only predicts between the first and last fitted days.")
             if elapsed_days.ndim > 1 or elapsed_days.size not in (1, n_cells):
                 raise ValueError("elapsed_days must contain one number or one per cell.")
             elapsed_days = np.broadcast_to(elapsed_days, (n_cells,))

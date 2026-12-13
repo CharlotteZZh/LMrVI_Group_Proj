@@ -395,6 +395,8 @@ def predict_heldout(
     batch_weights: Mapping[Any, float] | pd.Series | None = None,
     batch_size: int = 128,
     output_path: Any = None,
+    blend_specific: bool = False,
+    anchor_day: Any = None,
 ) -> pd.DataFrame:
     """Predict an unseen donor/day from that donor's *training baseline* cells.
 
@@ -442,7 +444,7 @@ def predict_heldout(
         raise ValueError("Provide a target day label or elapsed_days.")
     target_day = str(day) if day is not None else None
     target_elapsed = None
-    if getattr(model, "time_mode_", "discrete") == "linear":
+    if getattr(model, "time_mode_", "discrete") in ("linear", "interpolate"):
         day_code = days.get_loc(target_day) if target_day in days else None
         if elapsed_days is None:
             target_elapsed = model._elapsed_day(target_day)
@@ -461,7 +463,7 @@ def predict_heldout(
             target_day = target_elapsed
     else:
         if elapsed_days is not None:
-            raise ValueError("elapsed_days is available only with time_mode='linear'.")
+            raise ValueError("elapsed_days needs time_mode='linear' or 'interpolate'.")
         day_code = _lookup_category(days, target_day, "day")
         in_training = np.any(donor_days == day_code)
     if in_training:
@@ -470,6 +472,11 @@ def predict_heldout(
     if baseline_code < 0 or baseline_code >= len(days):
         raise ValueError("The model has an invalid baseline day code.")
     baseline_day = days[baseline_code]
+    if anchor_day is not None:
+        # Start from this donor's cells at another fitted visit; "baseline" outputs
+        # (predicted_baseline, predicted_change) are then relative to that visit.
+        baseline_code = int(days.get_loc(str(anchor_day)))
+        baseline_day = days[baseline_code]
     obs = model.adata.obs
     for key in (model.donor_key_, model.day_key_, cell_type_key):
         if key not in obs:
@@ -484,6 +491,23 @@ def predict_heldout(
         raise ValueError("No training baseline cells are available for the requested donor.")
     if not eligible.iloc[selected].all():
         raise ValueError("baseline_indices must select only this donor's registered training baseline cells.")
+    specific_plan = None
+    if blend_specific:
+        # Patient trajectory: blend this donor's own c from its fitted visits just
+        # before and after the target time; the baseline uses its own c as well.
+        if getattr(model, "day_elapsed_", None) is None:
+            raise ValueError("blend_specific needs numeric visit times.")
+        elapsed = np.asarray(model.day_elapsed_, dtype=np.float64)
+        t_target = float(target_elapsed) if target_elapsed is not None else float(elapsed[day_code])
+        own = np.flatnonzero(sample_donors == donor_code)
+        own_times = elapsed[sample_days[own]]
+        before, after = own[own_times < t_target], own[own_times > t_target]
+        base_sample = own[sample_days[own] == baseline_code]
+        if len(before) and len(after) and len(base_sample) == 1:
+            s0 = int(before[np.argmax(elapsed[sample_days[before]])])
+            s1 = int(after[np.argmin(elapsed[sample_days[after]])])
+            t0, t1 = elapsed[sample_days[s0]], elapsed[sample_days[s1]]
+            specific_plan = (s0, s1, (t_target - t0) / (t1 - t0), int(base_sample[0]))
     cell_type_values = obs[cell_type_key].iloc[selected]
     if cell_type_values.isna().any():
         raise ValueError("Selected baseline cells have missing cell-type labels.")
@@ -517,6 +541,15 @@ def predict_heldout(
         ), len(block))
         if np.any(target["c"] != 0) or np.any(baseline["c"] != 0):
             raise ValueError("Held-out prediction requires the specific component c to be exactly zero.")
+        if specific_plan is not None:
+            def own_c(sample):
+                return _component_arrays(model.get_components(
+                    u, donor_column, np.full(len(block), sample_days[sample], dtype=np.int64),
+                    sample_codes=np.full(len(block), sample, dtype=np.int64), include_specific=True,
+                ), len(block))["c"]
+            s0, s1, w, s_base = specific_plan
+            target["z"] = target["z"] + (1 - w) * own_c(s0) + w * own_c(s1)
+            baseline["z"] = baseline["z"] + own_c(s_base)
         target_mean = _decode_mixture(bound, target["z"], library_size, weights, n_genes)
         baseline_mean = _decode_mixture(bound, baseline["z"], library_size, weights, n_genes)
         labels = cell_type_values.iloc[start:stop].to_numpy()
@@ -546,7 +579,10 @@ def predict_heldout(
     table.attrs = {
         "prediction_target": prediction_target,
         "baseline_day": baseline_day,
-        "specific_component": "c=0 for target and predicted baseline",
+        "specific_component": (
+            "c=0 for target and predicted baseline" if specific_plan is None
+            else "target c blended from the donor's neighbouring visits; baseline uses its own c"
+        ),
         "expression_convention": "mean normalized expected counts per selected training baseline cell within cell type",
         "library_size": library_size,
         "normalization_gene_panel": "model.adata.var_names; modeled genes only, not full transcriptome",
