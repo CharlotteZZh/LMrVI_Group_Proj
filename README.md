@@ -2,6 +2,8 @@
 
 BMCS 4480 final project, Fall 2026.
 
+Public repository: https://github.com/CharlotteZZh/LMrVI_Group_Proj
+
 MrVI (Boyeau et al., *Nature Methods* 2025) learns how each cell would look in every sample, but it treats
 each donor-by-visit sample as one unordered label. Our project asks, for every cell, how much of that
 sample-to-sample variation comes from **who the patient is**, from **when the sample was taken** (shared
@@ -24,14 +26,14 @@ interior visits.
 ## 1. Repository layout
 
 ```
-prepare_data.py            Person A: builds every dataset (main, pilot, synthetic, null) + QC tables
-mrvi_analysis.py           Person A: vanilla MrVI training, per-cell split, UMAP maps, DE
-LMrVI_code/                Person B: the LMrVI model and its experiments
+prepare_data.py            builds every dataset (main, pilot, synthetic, null) + QC tables
+mrvi_analysis.py           vanilla MrVI training, per-cell split, UMAP maps, DE
+LMrVI_code/                the LMrVI model and its experiments
   lmrvi/                     the LMrVI Python package (model, training, scoring)
   scripts/                   command-line experiments (validation, benchmarks, final runs, time models)
   B1_vanilla_mrvi.ipynb      walkthrough: vanilla MrVI on the pilot data
   B2_lmrvi.ipynb             walkthrough: building and fitting LMrVI on the pilot data
-C_code/                    Person C: evaluation of all four methods
+C_code/                    evaluation of all four methods
   code/                      evaluation scripts and unit tests
   figures/                   evaluation figures used in the report
   tables/                    evaluation tables (benchmark AUCs, held-out scores, real-data agreement)
@@ -93,7 +95,7 @@ python prepare_data.py main                        # raw file -> data/main.h5ad
 python prepare_data.py pilot                       # -> data/pilot.h5ad
 python mrvi_analysis.py train pilot --max-epochs 5 # MrVI on the pilot data
 python mrvi_analysis.py split pilot                # per-cell split -> results/tables/split_pilot.csv
-python -m unittest discover -s C_code/code -p "test_*.py"   # Person C's unit tests (17 tests, no data needed)
+python -m unittest discover -s C_code/code -p "test_*.py"   # evaluation unit tests (17 tests, no data needed)
 ```
 
 `LMrVI_code/B2_lmrvi.ipynb` fits LMrVI on the pilot data step by step (open it from `LMrVI_code/`
@@ -103,7 +105,7 @@ with `LMrVI_code/pilot.h5ad` linked as in Section 5.2).
 
 Run all commands from the project folder with `lmrvi-env` active.
 
-### 5.1 Person A: data and vanilla MrVI (Aim 1)
+### 5.1 Data and vanilla MrVI (Aim 1)
 
 ```bash
 python prepare_data.py all          # main, pilot, synth (+ synth_half, null), qc
@@ -125,14 +127,14 @@ python mrvi_analysis.py train null  && python mrvi_analysis.py split null
 `prepare_data.py qc` writes `results/tables/qc_pool_summary.csv` (cells, donors, days per 10x pool,
 checks visit is not confounded with batch) and `qc_sample_sizes.csv` (cells per donor × day).
 
-### 5.2 Person B: LMrVI (Aim 2)
+### 5.2 LMrVI (Aim 2)
 
 The LMrVI package is in `LMrVI_code/lmrvi/` (`model.py` user-facing `LMrVI` class, `_module.py`
 network, `data.py` data preparation, `experiments.py` fitting, `analysis.py` per-cell decomposition
 into `var_patient` / `var_time` / `var_specific`, `recovery.py` synthetic-benchmark scoring,
 `validation.py` held-out prediction scoring).
 
-Miranda's development scripts read the `.h5ad` files from `LMrVI_code/`, so link them once:
+The development scripts read the `.h5ad` files from `LMrVI_code/`, so link them once:
 
 ```bash
 for f in main pilot synth synth_half null; do ln -sf ../data/$f.h5ad LMrVI_code/$f.h5ad; done
@@ -185,13 +187,13 @@ python $S/compare_time_holdout.py --time-mode linear      --tag linear        --
 python $S/compare_time_holdout.py --time-mode interpolate --tag interp        --anchor --blend-specific --output $O
 python $S/compare_time_holdout.py --time-mode interpolate --tag interp_smooth --temporal-penalty 1 --output $O
 python $S/compare_time_holdout.py --time-mode interpolate --tag walk100       --walk-penalty 100 --days D7 D14 --anchor --blend-specific --output $O
-python $S/run_lmrvi_time_holdout.py --holdout-day D14     # Miranda's single-visit holdout
+python $S/run_lmrvi_time_holdout.py --holdout-day D14     # single-visit holdout
 ```
 
 | Option | Meaning |
 |---|---|
 | `--time-mode` | `linear`: time effect scales with elapsed days; `interpolate`: blend neighbouring visits' effects by elapsed time |
-| `--temporal-penalty` | Smoothness penalty on the time effect across visits (Miranda) |
+| `--temporal-penalty` | Smoothness penalty on the time effect across visits |
 | `--walk-penalty` | Random-walk penalty on each patient's `c` across consecutive visits |
 | `--anchor` | Also score predictions starting from the donor's neighbouring visit instead of baseline (`model_anchor`) |
 | `--blend-specific` | Also score predictions that use the donor's own `c` from neighbouring visits (`model_blend`) |
@@ -201,7 +203,7 @@ Outputs (copied to `results/tables/lmrvi_time_holdout/`): `compare_<tag>_seed0.c
 day × donor × cell type × method with `level_pearson`, `level_mae`, `change_pearson`; and
 `holdout_D14_cell_types.csv` / `holdout_D14_donors.csv` from `run_lmrvi_time_holdout.py`.
 
-### 5.3 Person C: evaluation of all four methods (Aim 3)
+### 5.3 Evaluation of all four methods (Aim 3)
 
 Needs `data/*.h5ad` and the MrVI and LMrVI tables in `results/tables/` (Sections 5.1-5.2).
 
@@ -209,13 +211,13 @@ Needs `data/*.h5ad` and the MrVI and LMrVI tables in `results/tables/` (Sections
 python C_code/code/run_analysis.py --data data --project .     # ~2 min
 ```
 
-`run_analysis.py` copies its inputs into `C_code/inputs_A/` and `C_code/inputs_B/`, records their
+`run_analysis.py` copies the MrVI and LMrVI tables into `C_code/` (`inputs_A/`, `inputs_B/`), records their
 SHA-256 checksums in `C_code/tables/run_inputs.json`, then runs:
 
 | Script | What it does |
 |---|---|
 | `evaluate.py --data --results --out --normalization` | Pseudobulk per sample × cell type (`--normalization cell_mean` (default) or `pooled_counts`), random-intercept mixed model (Pseudobulk LMM), and the synthetic benchmark for MrVI (AUROC per planted effect, 300 bootstrap resamples, seed 4480; null false-positive rates) |
-| `complete_c.py --data --a --b` | Same benchmark for all four methods, paired LMrVI-vs-other differences, real-data per-cell and per-cell-type agreement of MrVI and LMrVI, figures |
+| `complete_c.py --data --a --b` (MrVI and LMrVI table folders) | Same benchmark for all four methods, paired LMrVI-vs-other differences, real-data per-cell and per-cell-type agreement of MrVI and LMrVI, figures |
 | `score_heldout.py --data --predictions` | Scores held-out test-sample predictions (expression level and change from baseline) for all methods |
 | `test_*.py` | Unit tests: `python -m unittest discover -s C_code/code -p "test_*.py"` |
 
@@ -251,8 +253,6 @@ was also made compatible with Python 3.10.
 
 Not on GitHub because of size (regenerated by the commands above): `data/`, MrVI checkpoints in
 `results/models/`, and LMrVI fits in `LMrVI_code/outputs/`.
-
-Team contributions are described in the Contributions section of the report.
 
 ## References
 
