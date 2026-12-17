@@ -29,7 +29,10 @@ B_FILES = [
 
 def checksum(path):
     with path.open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
+        digest = hashlib.sha256()
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+        return digest.hexdigest()
 
 
 def run(data, project, normalization="cell_mean"):
@@ -87,7 +90,6 @@ def run(data, project, normalization="cell_mean"):
             "--predictions",
             str(ROOT / "inputs_B" / "lmrvi_test_predictions.csv.gz"),
         ],
-        ["write_summary.py"],
     ]
     env = os.environ.copy()
     env.setdefault("OPENBLAS_NUM_THREADS", "1")

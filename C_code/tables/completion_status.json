@@ -1,0 +1,10 @@
+{
+  "semi_synthetic_four_methods": "computed_as_supplied_with_mask_caveat",
+  "ablation": "computed",
+  "real_data_agreement": "computed_train_cells_only",
+  "heldout_C_baselines": "completed_previous_frozen_run",
+  "heldout_LMrVI": "completed; 92 prediction groups validated, 40 common groups scored",
+  "mask_identity": "not_verified; counts differ",
+  "B_training_lambda_and_leakage_provenance": "not_supplied",
+  "heldout_change_definition": "primary: own predicted follow-up minus own predicted baseline; earlier observed-baseline-anchored metric retained separately"
+}

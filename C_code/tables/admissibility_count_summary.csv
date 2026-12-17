@@ -1,0 +1,4 @@
+dataset,n_compared,n_same_count,fraction_same_count,A_max,B_max
+synth,10544,10544,1.0,36,36
+null,10544,10544,1.0,36,36
+main_train,45995,546,0.011870855527774758,77,71

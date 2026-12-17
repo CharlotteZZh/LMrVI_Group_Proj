@@ -1,0 +1,7 @@
+{
+  "normalization": "cell_mean",
+  "transform": "log2(1 + 1e6 * mean_i(counts_i / panel_total_i))",
+  "gene_panel": "supplied 2000 HVGs",
+  "minimum_cells": 10,
+  "reason": "Match the mean normalized expected counts in the updated B prediction code."
+}

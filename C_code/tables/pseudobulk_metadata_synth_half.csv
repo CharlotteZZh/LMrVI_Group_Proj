@@ -1,0 +1,297 @@
+sample,cell_type,donor,day,day_num,split,n_cells,library_hvg
+fake_01_V1,B Naive,fake_01,V1,1.0,train,15,9291.0
+fake_01_V1,B Non-Switched Memory,fake_01,V1,1.0,train,12,9214.0
+fake_01_V1,Monocyte CD14+,fake_01,V1,1.0,train,66,105865.0
+fake_01_V1,Monocyte CD16+,fake_01,V1,1.0,train,17,38409.0
+fake_01_V1,NK,fake_01,V1,1.0,train,29,17570.0
+fake_01_V1,T CD4 Helper,fake_01,V1,1.0,train,29,18363.0
+fake_01_V1,T CD4 Naive,fake_01,V1,1.0,train,42,16001.0
+fake_01_V1,T CD8 CTL,fake_01,V1,1.0,train,15,7888.0
+fake_01_V1,T CD8 Memory,fake_01,V1,1.0,train,11,5613.0
+fake_01_V1,T CD8 Naive,fake_01,V1,1.0,train,26,10360.0
+fake_01_V2,B Naive,fake_01,V2,2.0,train,17,10113.0
+fake_01_V2,Monocyte CD14+,fake_01,V2,2.0,train,76,125633.0
+fake_01_V2,Monocyte CD16+,fake_01,V2,2.0,train,19,42965.0
+fake_01_V2,NK,fake_01,V2,2.0,train,23,13842.0
+fake_01_V2,T CD4 Helper,fake_01,V2,2.0,train,30,16689.0
+fake_01_V2,T CD4 Naive,fake_01,V2,2.0,train,48,17929.0
+fake_01_V2,T CD8 Memory,fake_01,V2,2.0,train,14,6293.0
+fake_01_V2,T CD8 Naive,fake_01,V2,2.0,train,21,8190.0
+fake_01_V3,B Naive,fake_01,V3,3.0,train,22,12970.0
+fake_01_V3,B Non-Switched Memory,fake_01,V3,3.0,train,11,8943.0
+fake_01_V3,Monocyte CD14+,fake_01,V3,3.0,train,83,131406.0
+fake_01_V3,Monocyte CD16+,fake_01,V3,3.0,train,15,30180.0
+fake_01_V3,NK,fake_01,V3,3.0,train,20,11085.0
+fake_01_V3,T CD4 Helper,fake_01,V3,3.0,train,23,11862.0
+fake_01_V3,T CD4 Naive,fake_01,V3,3.0,train,39,13709.0
+fake_01_V3,T CD8 Naive,fake_01,V3,3.0,train,18,6614.0
+fake_02_V1,B Naive,fake_02,V1,1.0,train,16,9689.0
+fake_02_V1,Monocyte CD14+,fake_02,V1,1.0,train,67,119710.0
+fake_02_V1,NK,fake_02,V1,1.0,train,28,15467.0
+fake_02_V1,T CD4 Helper,fake_02,V1,1.0,train,22,10407.0
+fake_02_V1,T CD4 Naive,fake_02,V1,1.0,train,53,20775.0
+fake_02_V1,T CD8 Memory,fake_02,V1,1.0,train,17,9318.0
+fake_02_V1,T CD8 Naive,fake_02,V1,1.0,train,29,13533.0
+fake_02_V1,T MAI,fake_02,V1,1.0,train,10,5585.0
+fake_02_V2,B Naive,fake_02,V2,2.0,train,17,10176.0
+fake_02_V2,Monocyte CD14+,fake_02,V2,2.0,train,66,103119.0
+fake_02_V2,Monocyte CD16+,fake_02,V2,2.0,train,15,33994.0
+fake_02_V2,NK,fake_02,V2,2.0,train,29,16115.0
+fake_02_V2,T CD4 Helper,fake_02,V2,2.0,train,25,15719.0
+fake_02_V2,T CD4 Naive,fake_02,V2,2.0,train,63,24483.0
+fake_02_V2,T CD8 Naive,fake_02,V2,2.0,train,24,9775.0
+fake_02_V3,B Naive,fake_02,V3,3.0,train,26,15188.0
+fake_02_V3,Monocyte CD14+,fake_02,V3,3.0,train,70,125831.0
+fake_02_V3,NK,fake_02,V3,3.0,train,23,13151.0
+fake_02_V3,T CD4 Helper,fake_02,V3,3.0,train,23,13097.0
+fake_02_V3,T CD4 Naive,fake_02,V3,3.0,train,49,18491.0
+fake_02_V3,T CD8 CTL,fake_02,V3,3.0,train,12,6555.0
+fake_02_V3,T CD8 Naive,fake_02,V3,3.0,train,28,11657.0
+fake_02_V3,cDC2,fake_02,V3,3.0,train,10,27570.0
+fake_03_V1,B Naive,fake_03,V1,1.0,train,22,13377.0
+fake_03_V1,Monocyte CD14+,fake_03,V1,1.0,train,76,130589.0
+fake_03_V1,NK,fake_03,V1,1.0,train,28,16845.0
+fake_03_V1,T CD4 Helper,fake_03,V1,1.0,train,23,12078.0
+fake_03_V1,T CD4 Naive,fake_03,V1,1.0,train,45,16710.0
+fake_03_V1,T CD8 CTL,fake_03,V1,1.0,train,12,7170.0
+fake_03_V1,T CD8 Naive,fake_03,V1,1.0,train,22,8841.0
+fake_03_V2,B Naive,fake_03,V2,2.0,train,19,11668.0
+fake_03_V2,B Non-Switched Memory,fake_03,V2,2.0,train,10,7588.0
+fake_03_V2,Monocyte CD14+,fake_03,V2,2.0,train,68,115822.0
+fake_03_V2,NK,fake_03,V2,2.0,train,31,17343.0
+fake_03_V2,T CD4 Helper,fake_03,V2,2.0,train,24,11164.0
+fake_03_V2,T CD4 Naive,fake_03,V2,2.0,train,44,16669.0
+fake_03_V2,T CD8 CTL,fake_03,V2,2.0,train,10,5967.0
+fake_03_V2,T CD8 Naive,fake_03,V2,2.0,train,30,12008.0
+fake_03_V3,B Naive,fake_03,V3,3.0,train,20,13170.0
+fake_03_V3,Monocyte CD14+,fake_03,V3,3.0,train,84,150610.0
+fake_03_V3,NK,fake_03,V3,3.0,train,25,12613.0
+fake_03_V3,T CD4 Helper,fake_03,V3,3.0,train,20,11105.0
+fake_03_V3,T CD4 Naive,fake_03,V3,3.0,train,41,16135.0
+fake_03_V3,T CD8 CTL,fake_03,V3,3.0,train,11,5522.0
+fake_03_V3,T CD8 Naive,fake_03,V3,3.0,train,23,10034.0
+fake_03_V3,T G/D,fake_03,V3,3.0,train,15,8210.0
+fake_03_V3,T MAI,fake_03,V3,3.0,train,11,6963.0
+fake_04_V1,B Naive,fake_04,V1,1.0,train,24,12271.0
+fake_04_V1,Monocyte CD14+,fake_04,V1,1.0,train,78,135423.0
+fake_04_V1,Monocyte CD16+,fake_04,V1,1.0,train,11,22215.0
+fake_04_V1,NK,fake_04,V1,1.0,train,21,12855.0
+fake_04_V1,T CD4 Helper,fake_04,V1,1.0,train,26,14887.0
+fake_04_V1,T CD4 Naive,fake_04,V1,1.0,train,46,17575.0
+fake_04_V1,T CD8 Naive,fake_04,V1,1.0,train,26,11453.0
+fake_04_V2,B Naive,fake_04,V2,2.0,train,14,8970.0
+fake_04_V2,Monocyte CD14+,fake_04,V2,2.0,train,78,128322.0
+fake_04_V2,Monocyte CD16+,fake_04,V2,2.0,train,21,45762.0
+fake_04_V2,NK,fake_04,V2,2.0,train,26,17906.0
+fake_04_V2,T CD4 Helper,fake_04,V2,2.0,train,32,17939.0
+fake_04_V2,T CD4 Naive,fake_04,V2,2.0,train,46,18355.0
+fake_04_V2,T CD8 Memory,fake_04,V2,2.0,train,12,6040.0
+fake_04_V2,T CD8 Naive,fake_04,V2,2.0,train,19,8799.0
+fake_04_V3,B Naive,fake_04,V3,3.0,train,18,10864.0
+fake_04_V3,Monocyte CD14+,fake_04,V3,3.0,train,84,134212.0
+fake_04_V3,NK,fake_04,V3,3.0,train,26,16020.0
+fake_04_V3,T CD4 Helper,fake_04,V3,3.0,train,17,8510.0
+fake_04_V3,T CD4 Naive,fake_04,V3,3.0,train,47,19039.0
+fake_04_V3,T CD8 Memory,fake_04,V3,3.0,train,16,9520.0
+fake_04_V3,T CD8 Naive,fake_04,V3,3.0,train,27,11972.0
+fake_05_V1,B Naive,fake_05,V1,1.0,train,29,16961.0
+fake_05_V1,B Non-Switched Memory,fake_05,V1,1.0,train,10,8788.0
+fake_05_V1,Monocyte CD14+,fake_05,V1,1.0,train,79,135581.0
+fake_05_V1,Monocyte CD16+,fake_05,V1,1.0,train,17,36831.0
+fake_05_V1,NK,fake_05,V1,1.0,train,26,15631.0
+fake_05_V1,T CD4 Helper,fake_05,V1,1.0,train,26,12826.0
+fake_05_V1,T CD4 Naive,fake_05,V1,1.0,train,35,13617.0
+fake_05_V1,T CD8 CTL,fake_05,V1,1.0,train,10,5664.0
+fake_05_V1,T CD8 Naive,fake_05,V1,1.0,train,21,8143.0
+fake_05_V2,B Naive,fake_05,V2,2.0,train,18,11277.0
+fake_05_V2,Monocyte CD14+,fake_05,V2,2.0,train,72,111517.0
+fake_05_V2,Monocyte CD16+,fake_05,V2,2.0,train,18,38182.0
+fake_05_V2,NK,fake_05,V2,2.0,train,33,17994.0
+fake_05_V2,T CD4 Helper,fake_05,V2,2.0,train,24,14843.0
+fake_05_V2,T CD4 Naive,fake_05,V2,2.0,train,43,16555.0
+fake_05_V2,T CD8 Memory,fake_05,V2,2.0,train,14,7477.0
+fake_05_V2,T CD8 Naive,fake_05,V2,2.0,train,26,11745.0
+fake_05_V3,B Naive,fake_05,V3,3.0,train,23,14027.0
+fake_05_V3,Monocyte CD14+,fake_05,V3,3.0,train,84,136218.0
+fake_05_V3,Monocyte CD16+,fake_05,V3,3.0,train,15,32091.0
+fake_05_V3,NK,fake_05,V3,3.0,train,33,19940.0
+fake_05_V3,T CD4 Helper,fake_05,V3,3.0,train,14,6948.0
+fake_05_V3,T CD4 Naive,fake_05,V3,3.0,train,51,19032.0
+fake_05_V3,T CD8 Naive,fake_05,V3,3.0,train,21,8678.0
+fake_06_V1,B Naive,fake_06,V1,1.0,train,23,12750.0
+fake_06_V1,Monocyte CD14+,fake_06,V1,1.0,train,79,127715.0
+fake_06_V1,Monocyte CD16+,fake_06,V1,1.0,train,17,37252.0
+fake_06_V1,NK,fake_06,V1,1.0,train,14,9294.0
+fake_06_V1,T CD4 Helper,fake_06,V1,1.0,train,18,9639.0
+fake_06_V1,T CD4 Naive,fake_06,V1,1.0,train,49,19946.0
+fake_06_V1,T CD8 CTL,fake_06,V1,1.0,train,18,11322.0
+fake_06_V1,T CD8 Naive,fake_06,V1,1.0,train,30,12660.0
+fake_06_V2,B Naive,fake_06,V2,2.0,train,27,15181.0
+fake_06_V2,B Non-Switched Memory,fake_06,V2,2.0,train,12,10380.0
+fake_06_V2,Monocyte CD14+,fake_06,V2,2.0,train,61,99455.0
+fake_06_V2,Monocyte CD16+,fake_06,V2,2.0,train,18,38906.0
+fake_06_V2,NK,fake_06,V2,2.0,train,27,15375.0
+fake_06_V2,T CD4 Helper,fake_06,V2,2.0,train,16,9020.0
+fake_06_V2,T CD4 Naive,fake_06,V2,2.0,train,42,16078.0
+fake_06_V2,T CD8 CTL,fake_06,V2,2.0,train,14,7645.0
+fake_06_V2,T CD8 Memory,fake_06,V2,2.0,train,10,5132.0
+fake_06_V2,T CD8 Naive,fake_06,V2,2.0,train,24,10447.0
+fake_06_V3,B Naive,fake_06,V3,3.0,train,18,11520.0
+fake_06_V3,Monocyte CD14+,fake_06,V3,3.0,train,77,138475.0
+fake_06_V3,NK,fake_06,V3,3.0,train,30,16961.0
+fake_06_V3,T CD4 Helper,fake_06,V3,3.0,train,21,10983.0
+fake_06_V3,T CD4 Naive,fake_06,V3,3.0,train,53,19803.0
+fake_06_V3,T CD8 CTL,fake_06,V3,3.0,train,14,7918.0
+fake_06_V3,T CD8 Naive,fake_06,V3,3.0,train,24,9920.0
+fake_07_V1,B Naive,fake_07,V1,1.0,train,17,9448.0
+fake_07_V1,B Switched Memory,fake_07,V1,1.0,train,11,7272.0
+fake_07_V1,Monocyte CD14+,fake_07,V1,1.0,train,73,136046.0
+fake_07_V1,NK,fake_07,V1,1.0,train,27,16323.0
+fake_07_V1,T CD4 Helper,fake_07,V1,1.0,train,21,10652.0
+fake_07_V1,T CD4 Naive,fake_07,V1,1.0,train,53,19983.0
+fake_07_V1,T CD8 CTL,fake_07,V1,1.0,train,13,7252.0
+fake_07_V1,T CD8 Naive,fake_07,V1,1.0,train,34,15189.0
+fake_07_V2,B Naive,fake_07,V2,2.0,train,18,10270.0
+fake_07_V2,Monocyte CD14+,fake_07,V2,2.0,train,72,111156.0
+fake_07_V2,NK,fake_07,V2,2.0,train,23,15221.0
+fake_07_V2,T CD4 Helper,fake_07,V2,2.0,train,20,10392.0
+fake_07_V2,T CD4 Naive,fake_07,V2,2.0,train,50,17742.0
+fake_07_V2,T CD8 CTL,fake_07,V2,2.0,train,16,8854.0
+fake_07_V2,T CD8 Memory,fake_07,V2,2.0,train,13,6392.0
+fake_07_V2,T CD8 Naive,fake_07,V2,2.0,train,32,14045.0
+fake_07_V3,B Naive,fake_07,V3,3.0,train,23,13442.0
+fake_07_V3,Monocyte CD14+,fake_07,V3,3.0,train,77,129165.0
+fake_07_V3,Monocyte CD16+,fake_07,V3,3.0,train,11,23992.0
+fake_07_V3,NK,fake_07,V3,3.0,train,17,10215.0
+fake_07_V3,T CD4 Helper,fake_07,V3,3.0,train,34,19223.0
+fake_07_V3,T CD4 Naive,fake_07,V3,3.0,train,43,16378.0
+fake_07_V3,T CD8 CTL,fake_07,V3,3.0,train,16,8652.0
+fake_07_V3,T CD8 Naive,fake_07,V3,3.0,train,22,9101.0
+fake_07_V3,T Reg,fake_07,V3,3.0,train,11,10186.0
+fake_08_V1,B Naive,fake_08,V1,1.0,train,15,8457.0
+fake_08_V1,B Non-Switched Memory,fake_08,V1,1.0,train,11,7374.0
+fake_08_V1,Monocyte CD14+,fake_08,V1,1.0,train,83,137102.0
+fake_08_V1,NK,fake_08,V1,1.0,train,19,10492.0
+fake_08_V1,T CD4 Helper,fake_08,V1,1.0,train,23,19007.0
+fake_08_V1,T CD4 Naive,fake_08,V1,1.0,train,38,14375.0
+fake_08_V1,T CD8 Memory,fake_08,V1,1.0,train,16,8523.0
+fake_08_V1,T CD8 Naive,fake_08,V1,1.0,train,35,14803.0
+fake_08_V2,B Naive,fake_08,V2,2.0,train,24,15096.0
+fake_08_V2,B Non-Switched Memory,fake_08,V2,2.0,train,15,10119.0
+fake_08_V2,Monocyte CD14+,fake_08,V2,2.0,train,64,112847.0
+fake_08_V2,NK,fake_08,V2,2.0,train,28,14200.0
+fake_08_V2,T CD4 Helper,fake_08,V2,2.0,train,36,17136.0
+fake_08_V2,T CD4 Naive,fake_08,V2,2.0,train,46,16627.0
+fake_08_V2,T CD8 CTL,fake_08,V2,2.0,train,13,6668.0
+fake_08_V2,T CD8 Memory,fake_08,V2,2.0,train,10,5028.0
+fake_08_V2,T CD8 Naive,fake_08,V2,2.0,train,17,6371.0
+fake_08_V3,B Naive,fake_08,V3,3.0,train,23,14045.0
+fake_08_V3,Monocyte CD14+,fake_08,V3,3.0,train,70,112204.0
+fake_08_V3,Monocyte CD16+,fake_08,V3,3.0,train,14,24346.0
+fake_08_V3,NK,fake_08,V3,3.0,train,29,16862.0
+fake_08_V3,T CD4 Helper,fake_08,V3,3.0,train,29,14721.0
+fake_08_V3,T CD4 Naive,fake_08,V3,3.0,train,37,13467.0
+fake_08_V3,T CD8 Memory,fake_08,V3,3.0,train,15,8075.0
+fake_08_V3,T CD8 Naive,fake_08,V3,3.0,train,30,13247.0
+fake_09_V1,B Naive,fake_09,V1,1.0,train,18,10719.0
+fake_09_V1,B Switched Memory,fake_09,V1,1.0,train,11,9545.0
+fake_09_V1,Monocyte CD14+,fake_09,V1,1.0,train,68,112293.0
+fake_09_V1,Monocyte CD16+,fake_09,V1,1.0,train,10,17549.0
+fake_09_V1,NK,fake_09,V1,1.0,train,23,12887.0
+fake_09_V1,T CD4 Helper,fake_09,V1,1.0,train,34,18683.0
+fake_09_V1,T CD4 Naive,fake_09,V1,1.0,train,52,18888.0
+fake_09_V1,T CD8 Memory,fake_09,V1,1.0,train,10,5834.0
+fake_09_V1,T CD8 Naive,fake_09,V1,1.0,train,21,9367.0
+fake_09_V2,B Naive,fake_09,V2,2.0,train,22,13498.0
+fake_09_V2,Monocyte CD14+,fake_09,V2,2.0,train,63,94571.0
+fake_09_V2,Monocyte CD16+,fake_09,V2,2.0,train,11,25403.0
+fake_09_V2,NK,fake_09,V2,2.0,train,32,19103.0
+fake_09_V2,T CD4 Helper,fake_09,V2,2.0,train,26,12800.0
+fake_09_V2,T CD4 Naive,fake_09,V2,2.0,train,38,12519.0
+fake_09_V2,T CD8 CTL,fake_09,V2,2.0,train,11,7121.0
+fake_09_V2,T CD8 Naive,fake_09,V2,2.0,train,32,13350.0
+fake_09_V3,B Naive,fake_09,V3,3.0,train,20,12939.0
+fake_09_V3,B Non-Switched Memory,fake_09,V3,3.0,train,10,9646.0
+fake_09_V3,Monocyte CD14+,fake_09,V3,3.0,train,87,130119.0
+fake_09_V3,Monocyte CD16+,fake_09,V3,3.0,train,13,30590.0
+fake_09_V3,NK,fake_09,V3,3.0,train,18,10496.0
+fake_09_V3,T CD4 Helper,fake_09,V3,3.0,train,24,10847.0
+fake_09_V3,T CD4 Naive,fake_09,V3,3.0,train,55,22408.0
+fake_09_V3,T CD8 CTL,fake_09,V3,3.0,train,15,8523.0
+fake_09_V3,T CD8 Naive,fake_09,V3,3.0,train,21,9438.0
+fake_10_V1,B Naive,fake_10,V1,1.0,train,19,10477.0
+fake_10_V1,Monocyte CD14+,fake_10,V1,1.0,train,76,121522.0
+fake_10_V1,Monocyte CD16+,fake_10,V1,1.0,train,12,27519.0
+fake_10_V1,NK,fake_10,V1,1.0,train,37,19129.0
+fake_10_V1,T CD4 Helper,fake_10,V1,1.0,train,18,9965.0
+fake_10_V1,T CD4 Naive,fake_10,V1,1.0,train,43,16532.0
+fake_10_V1,T CD8 CTL,fake_10,V1,1.0,train,13,7491.0
+fake_10_V1,T CD8 Memory,fake_10,V1,1.0,train,11,6911.0
+fake_10_V1,T CD8 Naive,fake_10,V1,1.0,train,30,11917.0
+fake_10_V2,B Naive,fake_10,V2,2.0,train,22,12834.0
+fake_10_V2,Monocyte CD14+,fake_10,V2,2.0,train,77,128315.0
+fake_10_V2,Monocyte CD16+,fake_10,V2,2.0,train,12,29080.0
+fake_10_V2,NK,fake_10,V2,2.0,train,25,14697.0
+fake_10_V2,T CD4 Helper,fake_10,V2,2.0,train,21,12213.0
+fake_10_V2,T CD4 Naive,fake_10,V2,2.0,train,50,19195.0
+fake_10_V2,T CD8 CTL,fake_10,V2,2.0,train,13,8483.0
+fake_10_V2,T CD8 Naive,fake_10,V2,2.0,train,22,8980.0
+fake_10_V3,B Naive,fake_10,V3,3.0,train,16,8755.0
+fake_10_V3,Monocyte CD14+,fake_10,V3,3.0,train,64,95751.0
+fake_10_V3,Monocyte CD16+,fake_10,V3,3.0,train,17,42110.0
+fake_10_V3,NK,fake_10,V3,3.0,train,31,16665.0
+fake_10_V3,T CD4 Helper,fake_10,V3,3.0,train,23,11627.0
+fake_10_V3,T CD4 Naive,fake_10,V3,3.0,train,52,19234.0
+fake_10_V3,T CD8 CTL,fake_10,V3,3.0,train,10,5871.0
+fake_10_V3,T CD8 Memory,fake_10,V3,3.0,train,13,6316.0
+fake_10_V3,T CD8 Naive,fake_10,V3,3.0,train,27,10933.0
+fake_11_V1,B Naive,fake_11,V1,1.0,train,21,12444.0
+fake_11_V1,B Non-Switched Memory,fake_11,V1,1.0,train,10,7313.0
+fake_11_V1,Monocyte CD14+,fake_11,V1,1.0,train,85,136126.0
+fake_11_V1,Monocyte CD16+,fake_11,V1,1.0,train,12,23010.0
+fake_11_V1,NK,fake_11,V1,1.0,train,29,16981.0
+fake_11_V1,T CD4 Helper,fake_11,V1,1.0,train,21,11433.0
+fake_11_V1,T CD4 Naive,fake_11,V1,1.0,train,38,15336.0
+fake_11_V1,T CD8 CTL,fake_11,V1,1.0,train,11,6164.0
+fake_11_V1,T CD8 Memory,fake_11,V1,1.0,train,10,5254.0
+fake_11_V1,T CD8 Naive,fake_11,V1,1.0,train,25,11107.0
+fake_11_V2,B Naive,fake_11,V2,2.0,train,21,13883.0
+fake_11_V2,Monocyte CD14+,fake_11,V2,2.0,train,75,125816.0
+fake_11_V2,Monocyte CD16+,fake_11,V2,2.0,train,11,29426.0
+fake_11_V2,NK,fake_11,V2,2.0,train,33,20075.0
+fake_11_V2,T CD4 Helper,fake_11,V2,2.0,train,22,12806.0
+fake_11_V2,T CD4 Naive,fake_11,V2,2.0,train,48,17190.0
+fake_11_V2,T CD8 Naive,fake_11,V2,2.0,train,19,7608.0
+fake_11_V3,B Naive,fake_11,V3,3.0,train,18,11033.0
+fake_11_V3,Monocyte CD14+,fake_11,V3,3.0,train,68,121970.0
+fake_11_V3,Monocyte CD16+,fake_11,V3,3.0,train,14,31124.0
+fake_11_V3,NK,fake_11,V3,3.0,train,28,16797.0
+fake_11_V3,T CD4 Helper,fake_11,V3,3.0,train,22,11816.0
+fake_11_V3,T CD4 Naive,fake_11,V3,3.0,train,47,16997.0
+fake_11_V3,T CD8 CTL,fake_11,V3,3.0,train,13,7168.0
+fake_11_V3,T CD8 Memory,fake_11,V3,3.0,train,13,6862.0
+fake_11_V3,T CD8 Naive,fake_11,V3,3.0,train,27,11352.0
+fake_12_V1,B Naive,fake_12,V1,1.0,train,22,11812.0
+fake_12_V1,B Non-Switched Memory,fake_12,V1,1.0,train,11,8657.0
+fake_12_V1,Monocyte CD14+,fake_12,V1,1.0,train,74,115415.0
+fake_12_V1,NK,fake_12,V1,1.0,train,21,11613.0
+fake_12_V1,T CD4 Helper,fake_12,V1,1.0,train,22,10931.0
+fake_12_V1,T CD4 Naive,fake_12,V1,1.0,train,51,18537.0
+fake_12_V1,T CD8 Naive,fake_12,V1,1.0,train,26,10666.0
+fake_12_V1,T G/D,fake_12,V1,1.0,train,10,5677.0
+fake_12_V2,B Naive,fake_12,V2,2.0,train,24,13959.0
+fake_12_V2,Monocyte CD14+,fake_12,V2,2.0,train,80,131311.0
+fake_12_V2,Monocyte CD16+,fake_12,V2,2.0,train,10,24914.0
+fake_12_V2,NK,fake_12,V2,2.0,train,32,18738.0
+fake_12_V2,T CD4 Helper,fake_12,V2,2.0,train,21,11372.0
+fake_12_V2,T CD4 Naive,fake_12,V2,2.0,train,45,17015.0
+fake_12_V2,T CD8 Naive,fake_12,V2,2.0,train,24,9905.0
+fake_12_V3,B Naive,fake_12,V3,3.0,train,21,13397.0
+fake_12_V3,Monocyte CD14+,fake_12,V3,3.0,train,67,103601.0
+fake_12_V3,Monocyte CD16+,fake_12,V3,3.0,train,12,24977.0
+fake_12_V3,NK,fake_12,V3,3.0,train,34,17938.0
+fake_12_V3,T CD4 Helper,fake_12,V3,3.0,train,24,11421.0
+fake_12_V3,T CD4 Naive,fake_12,V3,3.0,train,47,17224.0
+fake_12_V3,T CD8 Memory,fake_12,V3,3.0,train,11,6549.0
+fake_12_V3,T CD8 Naive,fake_12,V3,3.0,train,20,8764.0
+fake_12_V3,T G/D,fake_12,V3,3.0,train,13,7779.0

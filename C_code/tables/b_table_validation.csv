@@ -1,0 +1,6 @@
+file,rows,finite_scores,missing_scores,id_coverage,shares_consistent
+lmrvi_split_synth.csv,10544,10491,53,exact,True
+lmrvi_c0_split_synth.csv,10544,10491,53,exact,True
+lmrvi_split_null.csv,10544,10488,56,exact,True
+lmrvi_c0_split_null.csv,10544,10488,56,exact,True
+lmrvi_split_main.csv,45995,45626,369,exact_train_only,True

@@ -1,0 +1,44 @@
+sample,donor,cell_type,n_test_cells,eligible_common,has_baseline,has_nearest,has_day_mean,has_lmm
+participant_12_D14,participant_12,B Naive,55,True,True,True,True,True
+participant_12_D14,participant_12,B Non-Switched Memory,10,False,False,False,True,True
+participant_12_D14,participant_12,Monocyte CD14+,195,True,True,True,True,True
+participant_12_D14,participant_12,Monocyte CD16+,12,True,True,True,True,True
+participant_12_D14,participant_12,NK,42,True,True,True,True,True
+participant_12_D14,participant_12,T CD4 Helper,22,True,True,True,True,True
+participant_12_D14,participant_12,T CD4 Naive,162,True,True,True,True,True
+participant_12_D14,participant_12,T CD8 CTL,14,True,True,True,True,True
+participant_12_D14,participant_12,T CD8 Naive,85,True,True,True,True,True
+participant_12_D14,participant_12,cDC2,13,True,True,True,True,True
+participant_1_D10,participant_1,B Naive,74,True,True,True,True,True
+participant_1_D10,participant_1,Monocyte CD14+,84,True,True,True,True,True
+participant_1_D10,participant_1,Monocyte CD16+,11,True,True,True,True,True
+participant_1_D10,participant_1,NK,34,True,True,True,True,True
+participant_1_D10,participant_1,T CD4 Helper,53,True,True,True,True,True
+participant_1_D10,participant_1,T CD4 Naive,250,True,True,True,True,True
+participant_1_D10,participant_1,T CD8 Memory,12,True,True,True,True,True
+participant_1_D10,participant_1,T CD8 Naive,87,True,True,True,True,True
+participant_8_D3,participant_8,B Naive,70,True,True,True,True,True
+participant_8_D3,participant_8,B Non-Switched Memory,47,True,True,True,True,True
+participant_8_D3,participant_8,B Switched Memory,23,True,True,True,True,True
+participant_8_D3,participant_8,Monocyte CD14+,73,True,True,True,True,True
+participant_8_D3,participant_8,Monocyte CD16+,10,True,True,True,True,True
+participant_8_D3,participant_8,NK,37,True,True,True,True,True
+participant_8_D3,participant_8,NKT,14,False,False,True,False,False
+participant_8_D3,participant_8,T CD4 Helper,56,True,True,True,True,True
+participant_8_D3,participant_8,T CD4 Naive,76,True,True,True,True,True
+participant_8_D3,participant_8,T CD8 CTL,90,True,True,True,True,True
+participant_8_D3,participant_8,T CD8 Memory,24,True,True,True,True,True
+participant_8_D3,participant_8,T CD8 Naive,54,True,True,True,True,True
+participant_8_D3,participant_8,T G/D,33,True,True,True,True,True
+participant_8_D3,participant_8,T MAI,22,True,True,True,True,True
+participant_9_D28,participant_9,B Naive,16,True,True,True,True,True
+participant_9_D28,participant_9,B Non-Switched Memory,14,True,True,True,True,True
+participant_9_D28,participant_9,Monocyte CD14+,195,True,True,True,True,True
+participant_9_D28,participant_9,Monocyte CD16+,30,True,True,True,True,True
+participant_9_D28,participant_9,NK,32,True,True,True,True,True
+participant_9_D28,participant_9,T CD4 Helper,84,True,True,True,True,True
+participant_9_D28,participant_9,T CD4 Naive,139,True,True,True,True,True
+participant_9_D28,participant_9,T CD8 Memory,22,True,True,True,True,True
+participant_9_D28,participant_9,T CD8 Naive,50,True,True,True,True,True
+participant_9_D28,participant_9,T Reg,13,True,True,True,True,True
+participant_9_D28,participant_9,pDC,11,False,False,True,True,True

@@ -1,0 +1,900 @@
+sample,cell_type,donor,day,day_num,split,n_cells,library_hvg
+participant_10_D-1,B Naive,participant_10,D-1,-1.0,train,23,13048.0
+participant_10_D-1,Monocyte CD14+,participant_10,D-1,-1.0,train,289,490392.0
+participant_10_D-1,Monocyte CD16+,participant_10,D-1,-1.0,train,58,134940.0
+participant_10_D-1,NK,participant_10,D-1,-1.0,train,88,47325.0
+participant_10_D-1,T CD4 Helper,participant_10,D-1,-1.0,train,34,16796.0
+participant_10_D-1,T CD4 Naive,participant_10,D-1,-1.0,train,81,29133.0
+participant_10_D-1,T CD8 Naive,participant_10,D-1,-1.0,train,28,10340.0
+participant_10_D-1,cDC2,participant_10,D-1,-1.0,train,11,33084.0
+participant_10_D10,B Naive,participant_10,D10,10.0,train,80,48772.0
+participant_10_D10,Monocyte CD14+,participant_10,D10,10.0,train,107,192714.0
+participant_10_D10,Monocyte CD16+,participant_10,D10,10.0,train,17,32832.0
+participant_10_D10,NK,participant_10,D10,10.0,train,61,37904.0
+participant_10_D10,T CD4 Helper,participant_10,D10,10.0,train,37,19717.0
+participant_10_D10,T CD4 Naive,participant_10,D10,10.0,train,224,81762.0
+participant_10_D10,T CD8 Memory,participant_10,D10,10.0,train,10,5089.0
+participant_10_D10,T CD8 Naive,participant_10,D10,10.0,train,59,22437.0
+participant_10_D10,T G/D,participant_10,D10,10.0,train,10,5739.0
+participant_10_D14,B Naive,participant_10,D14,14.0,val,36,22430.0
+participant_10_D14,B Non-Switched Memory,participant_10,D14,14.0,val,12,8775.0
+participant_10_D14,B Switched Memory,participant_10,D14,14.0,val,12,9395.0
+participant_10_D14,Monocyte CD14+,participant_10,D14,14.0,val,221,350195.0
+participant_10_D14,Monocyte CD16+,participant_10,D14,14.0,val,24,51010.0
+participant_10_D14,NK,participant_10,D14,14.0,val,77,43206.0
+participant_10_D14,T CD4 Helper,participant_10,D14,14.0,val,27,15842.0
+participant_10_D14,T CD4 Naive,participant_10,D14,14.0,val,151,53686.0
+participant_10_D14,T CD8 Memory,participant_10,D14,14.0,val,11,5083.0
+participant_10_D14,T CD8 Naive,participant_10,D14,14.0,val,39,16324.0
+participant_10_D14,pDC,participant_10,D14,14.0,val,14,20616.0
+participant_10_D28,B Naive,participant_10,D28,28.0,train,46,25050.0
+participant_10_D28,B Non-Switched Memory,participant_10,D28,28.0,train,18,17464.0
+participant_10_D28,B Switched Memory,participant_10,D28,28.0,train,22,15685.0
+participant_10_D28,Monocyte CD14+,participant_10,D28,28.0,train,219,259860.0
+participant_10_D28,Monocyte CD16+,participant_10,D28,28.0,train,41,75383.0
+participant_10_D28,NK,participant_10,D28,28.0,train,85,43087.0
+participant_10_D28,T CD4 Helper,participant_10,D28,28.0,train,20,8526.0
+participant_10_D28,T CD4 Naive,participant_10,D28,28.0,train,131,45660.0
+participant_10_D28,T CD8 Naive,participant_10,D28,28.0,train,36,12466.0
+participant_10_D3,B Naive,participant_10,D3,3.0,train,13,7779.0
+participant_10_D3,NK,participant_10,D3,3.0,train,23,11492.0
+participant_10_D3,T CD4 Helper,participant_10,D3,3.0,train,52,24809.0
+participant_10_D3,T CD4 Naive,participant_10,D3,3.0,train,52,19374.0
+participant_10_D3,T CD8 Naive,participant_10,D3,3.0,train,10,4217.0
+participant_10_D7,B Naive,participant_10,D7,7.0,train,34,17815.0
+participant_10_D7,Monocyte CD14+,participant_10,D7,7.0,train,235,293961.0
+participant_10_D7,Monocyte CD16+,participant_10,D7,7.0,train,43,65828.0
+participant_10_D7,NK,participant_10,D7,7.0,train,88,46581.0
+participant_10_D7,T CD4 Helper,participant_10,D7,7.0,train,12,10765.0
+participant_10_D7,T CD4 Naive,participant_10,D7,7.0,train,157,54892.0
+participant_10_D7,T CD8 Naive,participant_10,D7,7.0,train,39,15076.0
+participant_10_D7,pDC,participant_10,D7,7.0,train,10,13713.0
+participant_11_D-1,B Naive,participant_11,D-1,-1.0,train,56,31408.0
+participant_11_D-1,B Non-Switched Memory,participant_11,D-1,-1.0,train,10,6391.0
+participant_11_D-1,Monocyte CD14+,participant_11,D-1,-1.0,train,154,205541.0
+participant_11_D-1,Monocyte CD16+,participant_11,D-1,-1.0,train,56,112000.0
+participant_11_D-1,NK,participant_11,D-1,-1.0,train,71,43034.0
+participant_11_D-1,T CD4 Helper,participant_11,D-1,-1.0,train,49,27731.0
+participant_11_D-1,T CD4 Naive,participant_11,D-1,-1.0,train,136,51152.0
+participant_11_D-1,T CD8 CTL,participant_11,D-1,-1.0,train,14,8093.0
+participant_11_D-1,T CD8 Memory,participant_11,D-1,-1.0,train,16,8145.0
+participant_11_D-1,T CD8 Naive,participant_11,D-1,-1.0,train,35,16194.0
+participant_11_D-1,cDC2,participant_11,D-1,-1.0,train,14,38405.0
+participant_11_D-1,pDC,participant_11,D-1,-1.0,train,10,11769.0
+participant_11_D10,B Naive,participant_11,D10,10.0,train,65,42062.0
+participant_11_D10,B Non-Switched Memory,participant_11,D10,10.0,train,10,8475.0
+participant_11_D10,B Switched Memory,participant_11,D10,10.0,train,15,13383.0
+participant_11_D10,Haematopoietic Progenitor,participant_11,D10,10.0,train,10,11778.0
+participant_11_D10,Monocyte CD14+,participant_11,D10,10.0,train,164,232655.0
+participant_11_D10,Monocyte CD16+,participant_11,D10,10.0,train,22,38309.0
+participant_11_D10,NK,participant_11,D10,10.0,train,51,29475.0
+participant_11_D10,T CD4 Helper,participant_11,D10,10.0,train,57,31834.0
+participant_11_D10,T CD4 Naive,participant_11,D10,10.0,train,167,66318.0
+participant_11_D10,T CD8 Memory,participant_11,D10,10.0,train,11,5887.0
+participant_11_D10,T CD8 Naive,participant_11,D10,10.0,train,43,19124.0
+participant_11_D10,T MAI,participant_11,D10,10.0,train,11,7105.0
+participant_11_D14,B Naive,participant_11,D14,14.0,train,89,52132.0
+participant_11_D14,B Switched Memory,participant_11,D14,14.0,train,12,9768.0
+participant_11_D14,Monocyte CD14+,participant_11,D14,14.0,train,112,190578.0
+participant_11_D14,Monocyte CD16+,participant_11,D14,14.0,train,16,27652.0
+participant_11_D14,NK,participant_11,D14,14.0,train,39,23825.0
+participant_11_D14,T CD4 Helper,participant_11,D14,14.0,train,78,41099.0
+participant_11_D14,T CD4 Naive,participant_11,D14,14.0,train,181,60727.0
+participant_11_D14,T CD8 Memory,participant_11,D14,14.0,train,15,7231.0
+participant_11_D14,T CD8 Naive,participant_11,D14,14.0,train,58,23013.0
+participant_11_D14,T MAI,participant_11,D14,14.0,train,15,8144.0
+participant_11_D14,T Reg,participant_11,D14,14.0,train,11,5977.0
+participant_11_D28,B Naive,participant_11,D28,28.0,train,66,38455.0
+participant_11_D28,B Non-Switched Memory,participant_11,D28,28.0,train,12,9159.0
+participant_11_D28,Monocyte CD14+,participant_11,D28,28.0,train,157,229058.0
+participant_11_D28,Monocyte CD16+,participant_11,D28,28.0,train,48,90304.0
+participant_11_D28,NK,participant_11,D28,28.0,train,59,36766.0
+participant_11_D28,T CD4 Helper,participant_11,D28,28.0,train,49,28518.0
+participant_11_D28,T CD4 Naive,participant_11,D28,28.0,train,133,53586.0
+participant_11_D28,T CD8 Memory,participant_11,D28,28.0,train,18,9317.0
+participant_11_D28,T CD8 Naive,participant_11,D28,28.0,train,55,26433.0
+participant_11_D28,T MAI,participant_11,D28,28.0,train,12,6721.0
+participant_11_D3,B Naive,participant_11,D3,3.0,train,29,19341.0
+participant_11_D3,Monocyte CD14+,participant_11,D3,3.0,train,162,292318.0
+participant_11_D3,Monocyte CD16+,participant_11,D3,3.0,train,41,99120.0
+participant_11_D3,NK,participant_11,D3,3.0,train,161,114685.0
+participant_11_D3,T CD4 Helper,participant_11,D3,3.0,train,54,39386.0
+participant_11_D3,T CD4 Naive,participant_11,D3,3.0,train,74,36306.0
+participant_11_D3,T CD8 CTL,participant_11,D3,3.0,train,22,16212.0
+participant_11_D3,T CD8 Memory,participant_11,D3,3.0,train,18,13148.0
+participant_11_D3,T CD8 Naive,participant_11,D3,3.0,train,30,16338.0
+participant_11_D3,cDC2,participant_11,D3,3.0,train,12,40358.0
+participant_11_D7,B Naive,participant_11,D7,7.0,train,47,27480.0
+participant_11_D7,Monocyte CD14+,participant_11,D7,7.0,train,252,375293.0
+participant_11_D7,Monocyte CD16+,participant_11,D7,7.0,train,32,67973.0
+participant_11_D7,NK,participant_11,D7,7.0,train,85,55668.0
+participant_11_D7,T CD4 Helper,participant_11,D7,7.0,train,54,32376.0
+participant_11_D7,T CD4 Naive,participant_11,D7,7.0,train,84,33067.0
+participant_11_D7,T CD8 CTL,participant_11,D7,7.0,train,10,5417.0
+participant_11_D7,T CD8 Naive,participant_11,D7,7.0,train,20,9827.0
+participant_11_D7,cDC2,participant_11,D7,7.0,train,16,54005.0
+participant_12_D-1,B Naive,participant_12,D-1,-1.0,train,29,16606.0
+participant_12_D-1,Monocyte CD14+,participant_12,D-1,-1.0,train,205,310430.0
+participant_12_D-1,Monocyte CD16+,participant_12,D-1,-1.0,train,30,71618.0
+participant_12_D-1,NK,participant_12,D-1,-1.0,train,120,68564.0
+participant_12_D-1,T CD4 Helper,participant_12,D-1,-1.0,train,18,15520.0
+participant_12_D-1,T CD4 Naive,participant_12,D-1,-1.0,train,81,30595.0
+participant_12_D-1,T CD8 CTL,participant_12,D-1,-1.0,train,42,23861.0
+participant_12_D-1,T CD8 Naive,participant_12,D-1,-1.0,train,48,19387.0
+participant_12_D-1,T G/D,participant_12,D-1,-1.0,train,25,14213.0
+participant_12_D-1,cDC2,participant_12,D-1,-1.0,train,17,53897.0
+participant_12_D10,B Naive,participant_12,D10,10.0,train,15,8235.0
+participant_12_D10,Monocyte CD14+,participant_12,D10,10.0,train,202,349299.0
+participant_12_D10,Monocyte CD16+,participant_12,D10,10.0,train,19,39477.0
+participant_12_D10,NK,participant_12,D10,10.0,train,83,46246.0
+participant_12_D10,T CD4 Helper,participant_12,D10,10.0,train,39,19372.0
+participant_12_D10,T CD4 Naive,participant_12,D10,10.0,train,87,33434.0
+participant_12_D10,T CD8 CTL,participant_12,D10,10.0,train,43,23297.0
+participant_12_D10,T CD8 Naive,participant_12,D10,10.0,train,38,15105.0
+participant_12_D10,T G/D,participant_12,D10,10.0,train,50,25959.0
+participant_12_D10,T MAI,participant_12,D10,10.0,train,17,9156.0
+participant_12_D10,cDC2,participant_12,D10,10.0,train,18,45062.0
+participant_12_D14,B Naive,participant_12,D14,14.0,test,55,32359.0
+participant_12_D14,B Non-Switched Memory,participant_12,D14,14.0,test,10,7037.0
+participant_12_D14,Monocyte CD14+,participant_12,D14,14.0,test,195,275819.0
+participant_12_D14,Monocyte CD16+,participant_12,D14,14.0,test,12,18877.0
+participant_12_D14,NK,participant_12,D14,14.0,test,42,21521.0
+participant_12_D14,T CD4 Helper,participant_12,D14,14.0,test,22,11280.0
+participant_12_D14,T CD4 Naive,participant_12,D14,14.0,test,162,57833.0
+participant_12_D14,T CD8 CTL,participant_12,D14,14.0,test,14,6724.0
+participant_12_D14,T CD8 Naive,participant_12,D14,14.0,test,85,34361.0
+participant_12_D14,cDC2,participant_12,D14,14.0,test,13,44955.0
+participant_12_D28,B Naive,participant_12,D28,28.0,train,38,24101.0
+participant_12_D28,Monocyte CD14+,participant_12,D28,28.0,train,232,383429.0
+participant_12_D28,Monocyte CD16+,participant_12,D28,28.0,train,19,42357.0
+participant_12_D28,NK,participant_12,D28,28.0,train,42,26207.0
+participant_12_D28,NK CD56+,participant_12,D28,28.0,train,11,8596.0
+participant_12_D28,T CD4 Helper,participant_12,D28,28.0,train,41,27984.0
+participant_12_D28,T CD4 Naive,participant_12,D28,28.0,train,97,43880.0
+participant_12_D28,T CD8 CTL,participant_12,D28,28.0,train,30,17951.0
+participant_12_D28,T CD8 Memory,participant_12,D28,28.0,train,10,5966.0
+participant_12_D28,T CD8 Naive,participant_12,D28,28.0,train,49,21373.0
+participant_12_D28,T G/D,participant_12,D28,28.0,train,23,12878.0
+participant_12_D28,T MAI,participant_12,D28,28.0,train,14,7752.0
+participant_12_D28,T Reg,participant_12,D28,28.0,train,11,5470.0
+participant_12_D28,cDC2,participant_12,D28,28.0,train,16,53202.0
+participant_12_D3,B Naive,participant_12,D3,3.0,train,21,13446.0
+participant_12_D3,Monocyte CD14+,participant_12,D3,3.0,train,198,311040.0
+participant_12_D3,Monocyte CD16+,participant_12,D3,3.0,train,23,47727.0
+participant_12_D3,NK,participant_12,D3,3.0,train,47,27185.0
+participant_12_D3,T CD4 Helper,participant_12,D3,3.0,train,48,29895.0
+participant_12_D3,T CD4 Naive,participant_12,D3,3.0,train,138,59126.0
+participant_12_D3,T CD8 CTL,participant_12,D3,3.0,train,31,19153.0
+participant_12_D3,T CD8 Naive,participant_12,D3,3.0,train,64,30599.0
+participant_12_D3,T G/D,participant_12,D3,3.0,train,19,10150.0
+participant_12_D3,T MAI,participant_12,D3,3.0,train,10,5902.0
+participant_12_D3,cDC2,participant_12,D3,3.0,train,13,45862.0
+participant_12_D7,B Naive,participant_12,D7,7.0,train,21,13214.0
+participant_12_D7,Monocyte CD14+,participant_12,D7,7.0,train,167,267910.0
+participant_12_D7,Monocyte CD16+,participant_12,D7,7.0,train,23,51673.0
+participant_12_D7,NK,participant_12,D7,7.0,train,75,47446.0
+participant_12_D7,T CD4 Helper,participant_12,D7,7.0,train,69,41806.0
+participant_12_D7,T CD4 Naive,participant_12,D7,7.0,train,86,35409.0
+participant_12_D7,T CD8 CTL,participant_12,D7,7.0,train,44,26731.0
+participant_12_D7,T CD8 Memory,participant_12,D7,7.0,train,17,8942.0
+participant_12_D7,T CD8 Naive,participant_12,D7,7.0,train,30,13318.0
+participant_12_D7,T G/D,participant_12,D7,7.0,train,32,18746.0
+participant_12_D7,T MAI,participant_12,D7,7.0,train,16,9638.0
+participant_12_D7,cDC2,participant_12,D7,7.0,train,29,102735.0
+participant_12_D7,pDC,participant_12,D7,7.0,train,12,16757.0
+participant_13_D-1,B Naive,participant_13,D-1,-1.0,train,28,16631.0
+participant_13_D-1,Monocyte CD14+,participant_13,D-1,-1.0,train,222,327924.0
+participant_13_D-1,Monocyte CD16+,participant_13,D-1,-1.0,train,11,21468.0
+participant_13_D-1,NK,participant_13,D-1,-1.0,train,76,39353.0
+participant_13_D-1,T CD4 Helper,participant_13,D-1,-1.0,train,26,14396.0
+participant_13_D-1,T CD4 Naive,participant_13,D-1,-1.0,train,71,28459.0
+participant_13_D-1,T CD8 CTL,participant_13,D-1,-1.0,train,47,25977.0
+participant_13_D-1,T CD8 Memory,participant_13,D-1,-1.0,train,30,18271.0
+participant_13_D-1,T CD8 Naive,participant_13,D-1,-1.0,train,58,27698.0
+participant_13_D-1,T G/D,participant_13,D-1,-1.0,train,16,9418.0
+participant_13_D-1,T MAI,participant_13,D-1,-1.0,train,28,17707.0
+participant_13_D-1,cDC2,participant_13,D-1,-1.0,train,13,40803.0
+participant_13_D14,B Naive,participant_13,D14,14.0,train,32,20620.0
+participant_13_D14,Monocyte CD14+,participant_13,D14,14.0,train,198,367234.0
+participant_13_D14,Monocyte CD16+,participant_13,D14,14.0,train,29,73414.0
+participant_13_D14,NK,participant_13,D14,14.0,train,82,49994.0
+participant_13_D14,T CD4 Helper,participant_13,D14,14.0,train,31,17744.0
+participant_13_D14,T CD4 Naive,participant_13,D14,14.0,train,48,19566.0
+participant_13_D14,T CD8 CTL,participant_13,D14,14.0,train,47,27933.0
+participant_13_D14,T CD8 Memory,participant_13,D14,14.0,train,21,11767.0
+participant_13_D14,T CD8 Naive,participant_13,D14,14.0,train,49,22407.0
+participant_13_D14,T G/D,participant_13,D14,14.0,train,16,8691.0
+participant_13_D14,T MAI,participant_13,D14,14.0,train,35,20769.0
+participant_13_D14,cDC2,participant_13,D14,14.0,train,21,72628.0
+participant_13_D14,pDC,participant_13,D14,14.0,train,10,12936.0
+participant_13_D3,B Naive,participant_13,D3,3.0,train,31,18178.0
+participant_13_D3,Monocyte CD14+,participant_13,D3,3.0,train,163,337241.0
+participant_13_D3,Monocyte CD16+,participant_13,D3,3.0,train,14,34343.0
+participant_13_D3,NK,participant_13,D3,3.0,train,81,54467.0
+participant_13_D3,T CD4 Helper,participant_13,D3,3.0,train,44,29125.0
+participant_13_D3,T CD4 Naive,participant_13,D3,3.0,train,37,15135.0
+participant_13_D3,T CD8 CTL,participant_13,D3,3.0,train,66,43732.0
+participant_13_D3,T CD8 Memory,participant_13,D3,3.0,train,36,21866.0
+participant_13_D3,T CD8 Naive,participant_13,D3,3.0,train,40,19069.0
+participant_13_D3,T G/D,participant_13,D3,3.0,train,24,15801.0
+participant_13_D3,T MAI,participant_13,D3,3.0,train,49,33650.0
+participant_13_D3,cDC2,participant_13,D3,3.0,train,21,82075.0
+participant_13_D3,cDC3,participant_13,D3,3.0,train,12,26392.0
+participant_14_D-1,B Naive,participant_14,D-1,-1.0,train,57,31454.0
+participant_14_D-1,B Non-Switched Memory,participant_14,D-1,-1.0,train,31,19682.0
+participant_14_D-1,B Switched Memory,participant_14,D-1,-1.0,train,49,25445.0
+participant_14_D-1,NK,participant_14,D-1,-1.0,train,15,7406.0
+participant_14_D-1,T CD4 Helper,participant_14,D-1,-1.0,train,100,51720.0
+participant_14_D-1,T CD4 Naive,participant_14,D-1,-1.0,train,89,30202.0
+participant_14_D-1,T CD8 CTL,participant_14,D-1,-1.0,train,16,9144.0
+participant_14_D-1,T CD8 Memory,participant_14,D-1,-1.0,train,69,32304.0
+participant_14_D-1,T CD8 Naive,participant_14,D-1,-1.0,train,174,65587.0
+participant_14_D-1,T G/D,participant_14,D-1,-1.0,train,28,11829.0
+participant_14_D-1,cDC2,participant_14,D-1,-1.0,train,10,12820.0
+participant_14_D14,B Naive,participant_14,D14,14.0,train,61,34730.0
+participant_14_D14,B Non-Switched Memory,participant_14,D14,14.0,train,25,21314.0
+participant_14_D14,B Switched Memory,participant_14,D14,14.0,train,12,9244.0
+participant_14_D14,Monocyte CD14+,participant_14,D14,14.0,train,145,196735.0
+participant_14_D14,NK,participant_14,D14,14.0,train,26,13345.0
+participant_14_D14,T CD4 Helper,participant_14,D14,14.0,train,60,33623.0
+participant_14_D14,T CD4 Naive,participant_14,D14,14.0,train,147,52421.0
+participant_14_D14,T CD8 Memory,participant_14,D14,14.0,train,21,11056.0
+participant_14_D14,T CD8 Naive,participant_14,D14,14.0,train,93,39563.0
+participant_14_D14,T Reg,participant_14,D14,14.0,train,12,4970.0
+participant_14_D14,cDC2,participant_14,D14,14.0,train,10,32326.0
+participant_14_D3,B Naive,participant_14,D3,3.0,train,37,22882.0
+participant_14_D3,B Non-Switched Memory,participant_14,D3,3.0,train,16,17876.0
+participant_14_D3,B Switched Memory,participant_14,D3,3.0,train,11,10759.0
+participant_14_D3,Monocyte CD14+,participant_14,D3,3.0,train,222,326533.0
+participant_14_D3,Monocyte CD16+,participant_14,D3,3.0,train,17,36189.0
+participant_14_D3,NK,participant_14,D3,3.0,train,52,34922.0
+participant_14_D3,T CD4 Helper,participant_14,D3,3.0,train,51,30861.0
+participant_14_D3,T CD4 Naive,participant_14,D3,3.0,train,71,29344.0
+participant_14_D3,T CD8 CTL,participant_14,D3,3.0,train,25,16886.0
+participant_14_D3,T CD8 Memory,participant_14,D3,3.0,train,23,13147.0
+participant_14_D3,T CD8 Naive,participant_14,D3,3.0,train,45,20364.0
+participant_14_D3,T G/D,participant_14,D3,3.0,train,13,7818.0
+participant_14_D3,T Reg,participant_14,D3,3.0,train,13,12382.0
+participant_14_D3,cDC2,participant_14,D3,3.0,train,27,89852.0
+participant_14_D3,cDC3,participant_14,D3,3.0,train,18,41851.0
+participant_14_D3,pDC,participant_14,D3,3.0,train,11,17340.0
+participant_15_D-1,B Naive,participant_15,D-1,-1.0,train,42,29547.0
+participant_15_D-1,B Non-Switched Memory,participant_15,D-1,-1.0,train,15,15010.0
+participant_15_D-1,B Switched Memory,participant_15,D-1,-1.0,train,12,11735.0
+participant_15_D-1,Monocyte CD14+,participant_15,D-1,-1.0,train,278,548759.0
+participant_15_D-1,Monocyte CD16+,participant_15,D-1,-1.0,train,37,88811.0
+participant_15_D-1,NK,participant_15,D-1,-1.0,train,33,22198.0
+participant_15_D-1,T CD4 Helper,participant_15,D-1,-1.0,train,38,24653.0
+participant_15_D-1,T CD4 Naive,participant_15,D-1,-1.0,train,36,16679.0
+participant_15_D-1,T CD8 CTL,participant_15,D-1,-1.0,train,25,15519.0
+participant_15_D-1,T CD8 Memory,participant_15,D-1,-1.0,train,12,7158.0
+participant_15_D-1,T CD8 Naive,participant_15,D-1,-1.0,train,29,13387.0
+participant_15_D-1,T G/D,participant_15,D-1,-1.0,train,22,13256.0
+participant_15_D-1,T MAI,participant_15,D-1,-1.0,train,29,20901.0
+participant_15_D-1,T Reg,participant_15,D-1,-1.0,train,11,10198.0
+participant_15_D-1,cDC2,participant_15,D-1,-1.0,train,13,45569.0
+participant_15_D-1,cDC3,participant_15,D-1,-1.0,train,11,31682.0
+participant_15_D14,B Naive,participant_15,D14,14.0,train,37,29099.0
+participant_15_D14,B Non-Switched Memory,participant_15,D14,14.0,train,15,14430.0
+participant_15_D14,Monocyte CD14+,participant_15,D14,14.0,train,302,470457.0
+participant_15_D14,Monocyte CD16+,participant_15,D14,14.0,train,31,75704.0
+participant_15_D14,NK,participant_15,D14,14.0,train,41,27887.0
+participant_15_D14,T CD4 Helper,participant_15,D14,14.0,train,41,32724.0
+participant_15_D14,T CD4 Naive,participant_15,D14,14.0,train,25,13281.0
+participant_15_D14,T CD8 CTL,participant_15,D14,14.0,train,17,10236.0
+participant_15_D14,T CD8 Memory,participant_15,D14,14.0,train,27,16758.0
+participant_15_D14,T CD8 Naive,participant_15,D14,14.0,train,29,13643.0
+participant_15_D14,T G/D,participant_15,D14,14.0,train,19,11471.0
+participant_15_D14,T MAI,participant_15,D14,14.0,train,32,23983.0
+participant_15_D14,T Reg,participant_15,D14,14.0,train,10,9703.0
+participant_15_D14,cDC3,participant_15,D14,14.0,train,10,24100.0
+participant_15_D3,B Naive,participant_15,D3,3.0,train,58,41946.0
+participant_15_D3,B Non-Switched Memory,participant_15,D3,3.0,train,18,18388.0
+participant_15_D3,Monocyte CD14+,participant_15,D3,3.0,train,208,310595.0
+participant_15_D3,Monocyte CD16+,participant_15,D3,3.0,train,45,99356.0
+participant_15_D3,NK,participant_15,D3,3.0,train,67,40583.0
+participant_15_D3,T CD4 Helper,participant_15,D3,3.0,train,44,28166.0
+participant_15_D3,T CD4 Naive,participant_15,D3,3.0,train,56,27190.0
+participant_15_D3,T CD8 CTL,participant_15,D3,3.0,train,38,23082.0
+participant_15_D3,T CD8 Memory,participant_15,D3,3.0,train,18,11597.0
+participant_15_D3,T CD8 Naive,participant_15,D3,3.0,train,31,15907.0
+participant_15_D3,T MAI,participant_15,D3,3.0,train,15,10253.0
+participant_15_D3,T Reg,participant_15,D3,3.0,train,10,11103.0
+participant_15_D3,cDC2,participant_15,D3,3.0,train,12,39188.0
+participant_16_D-1,B Naive,participant_16,D-1,-1.0,train,15,7369.0
+participant_16_D-1,B Switched Memory,participant_16,D-1,-1.0,train,10,7917.0
+participant_16_D-1,Monocyte CD14+,participant_16,D-1,-1.0,train,147,205633.0
+participant_16_D-1,Monocyte CD16+,participant_16,D-1,-1.0,train,23,48968.0
+participant_16_D-1,NK,participant_16,D-1,-1.0,train,15,8470.0
+participant_16_D-1,T CD4 Helper,participant_16,D-1,-1.0,train,112,51257.0
+participant_16_D-1,T CD4 Naive,participant_16,D-1,-1.0,train,175,62102.0
+participant_16_D-1,T CD8 Memory,participant_16,D-1,-1.0,train,12,4923.0
+participant_16_D-1,T CD8 Naive,participant_16,D-1,-1.0,train,61,24441.0
+participant_16_D-1,T G/D,participant_16,D-1,-1.0,train,20,8506.0
+participant_16_D-1,T MAI,participant_16,D-1,-1.0,train,10,5252.0
+participant_16_D-1,cDC2,participant_16,D-1,-1.0,train,21,42151.0
+participant_16_D14,B Naive,participant_16,D14,14.0,train,29,17029.0
+participant_16_D14,Monocyte CD14+,participant_16,D14,14.0,train,235,459931.0
+participant_16_D14,NK,participant_16,D14,14.0,train,36,21802.0
+participant_16_D14,T CD4 Helper,participant_16,D14,14.0,train,27,15558.0
+participant_16_D14,T CD4 Naive,participant_16,D14,14.0,train,120,42860.0
+participant_16_D14,T CD8 Memory,participant_16,D14,14.0,train,11,5481.0
+participant_16_D14,T CD8 Naive,participant_16,D14,14.0,train,127,55519.0
+participant_16_D14,T G/D,participant_16,D14,14.0,train,16,7666.0
+participant_1_D-1,B Naive,participant_1,D-1,-1.0,train,113,60285.0
+participant_1_D-1,B Non-Switched Memory,participant_1,D-1,-1.0,train,29,24970.0
+participant_1_D-1,B Switched Memory,participant_1,D-1,-1.0,train,10,11307.0
+participant_1_D-1,Monocyte CD14+,participant_1,D-1,-1.0,train,93,180300.0
+participant_1_D-1,Monocyte CD16+,participant_1,D-1,-1.0,train,12,21217.0
+participant_1_D-1,NK,participant_1,D-1,-1.0,train,105,60192.0
+participant_1_D-1,T CD4 Helper,participant_1,D-1,-1.0,train,56,31019.0
+participant_1_D-1,T CD4 Naive,participant_1,D-1,-1.0,train,119,43865.0
+participant_1_D-1,T CD8 Memory,participant_1,D-1,-1.0,train,10,5534.0
+participant_1_D-1,T CD8 Naive,participant_1,D-1,-1.0,train,59,23435.0
+participant_1_D-1,T G/D,participant_1,D-1,-1.0,train,11,5928.0
+participant_1_D-1,T Reg,participant_1,D-1,-1.0,train,11,4187.0
+participant_1_D10,B Naive,participant_1,D10,10.0,test,74,52988.0
+participant_1_D10,Monocyte CD14+,participant_1,D10,10.0,test,84,220245.0
+participant_1_D10,Monocyte CD16+,participant_1,D10,10.0,test,11,39732.0
+participant_1_D10,NK,participant_1,D10,10.0,test,34,25250.0
+participant_1_D10,T CD4 Helper,participant_1,D10,10.0,test,53,57214.0
+participant_1_D10,T CD4 Naive,participant_1,D10,10.0,test,250,114919.0
+participant_1_D10,T CD8 Memory,participant_1,D10,10.0,test,12,7982.0
+participant_1_D10,T CD8 Naive,participant_1,D10,10.0,test,87,44406.0
+participant_1_D14,B Naive,participant_1,D14,14.0,train,100,74249.0
+participant_1_D14,B Non-Switched Memory,participant_1,D14,14.0,train,18,20425.0
+participant_1_D14,B Switched Memory,participant_1,D14,14.0,train,10,7831.0
+participant_1_D14,Monocyte CD14+,participant_1,D14,14.0,train,154,314107.0
+participant_1_D14,Monocyte CD16+,participant_1,D14,14.0,train,10,30554.0
+participant_1_D14,NK,participant_1,D14,14.0,train,52,32822.0
+participant_1_D14,T CD4 Helper,participant_1,D14,14.0,train,26,19123.0
+participant_1_D14,T CD4 Naive,participant_1,D14,14.0,train,136,57242.0
+participant_1_D14,T CD8 CTL,participant_1,D14,14.0,train,22,65574.0
+participant_1_D14,T CD8 Naive,participant_1,D14,14.0,train,57,26980.0
+participant_1_D14,T Reg,participant_1,D14,14.0,train,13,5127.0
+participant_1_D28,B Naive,participant_1,D28,28.0,train,38,15812.0
+participant_1_D28,B Switched Memory,participant_1,D28,28.0,train,13,11798.0
+participant_1_D28,Monocyte CD14+,participant_1,D28,28.0,train,231,273047.0
+participant_1_D28,Monocyte CD16+,participant_1,D28,28.0,train,52,77852.0
+participant_1_D28,NK,participant_1,D28,28.0,train,19,9143.0
+participant_1_D28,T CD4 Helper,participant_1,D28,28.0,train,53,22770.0
+participant_1_D28,T CD4 Naive,participant_1,D28,28.0,train,104,29348.0
+participant_1_D28,T CD8 Naive,participant_1,D28,28.0,train,49,15043.0
+participant_1_D28,T MAI,participant_1,D28,28.0,train,11,4370.0
+participant_1_D28,cDC2,participant_1,D28,28.0,train,21,36566.0
+participant_1_D3,B Naive,participant_1,D3,3.0,train,119,75806.0
+participant_1_D3,B Non-Switched Memory,participant_1,D3,3.0,train,29,28064.0
+participant_1_D3,B Switched Memory,participant_1,D3,3.0,train,14,10163.0
+participant_1_D3,Monocyte CD14+,participant_1,D3,3.0,train,82,186935.0
+participant_1_D3,NK,participant_1,D3,3.0,train,27,19792.0
+participant_1_D3,T CD4 Helper,participant_1,D3,3.0,train,40,29754.0
+participant_1_D3,T CD4 Naive,participant_1,D3,3.0,train,229,98955.0
+participant_1_D3,T CD8 Naive,participant_1,D3,3.0,train,83,42242.0
+participant_1_D7,B Naive,participant_1,D7,7.0,train,97,56414.0
+participant_1_D7,B Non-Switched Memory,participant_1,D7,7.0,train,15,11709.0
+participant_1_D7,Monocyte CD14+,participant_1,D7,7.0,train,87,172523.0
+participant_1_D7,Monocyte CD16+,participant_1,D7,7.0,train,12,24128.0
+participant_1_D7,NK,participant_1,D7,7.0,train,35,22414.0
+participant_1_D7,T CD4 Helper,participant_1,D7,7.0,train,103,64410.0
+participant_1_D7,T CD4 Naive,participant_1,D7,7.0,train,188,74220.0
+participant_1_D7,T CD8 Naive,participant_1,D7,7.0,train,57,24815.0
+participant_1_D7,T MAI,participant_1,D7,7.0,train,13,8130.0
+participant_2_D-1,B Naive,participant_2,D-1,-1.0,train,38,23999.0
+participant_2_D-1,B Non-Switched Memory,participant_2,D-1,-1.0,train,18,13397.0
+participant_2_D-1,B Switched Memory,participant_2,D-1,-1.0,train,16,13242.0
+participant_2_D-1,Monocyte CD14+,participant_2,D-1,-1.0,train,190,396040.0
+participant_2_D-1,Monocyte CD16+,participant_2,D-1,-1.0,train,26,60527.0
+participant_2_D-1,NK,participant_2,D-1,-1.0,train,16,11316.0
+participant_2_D-1,T CD4 Helper,participant_2,D-1,-1.0,train,79,49329.0
+participant_2_D-1,T CD4 Naive,participant_2,D-1,-1.0,train,95,39718.0
+participant_2_D-1,T CD8 CTL,participant_2,D-1,-1.0,train,51,33420.0
+participant_2_D-1,T CD8 Memory,participant_2,D-1,-1.0,train,13,7433.0
+participant_2_D-1,T CD8 Naive,participant_2,D-1,-1.0,train,33,17711.0
+participant_2_D-1,T G/D,participant_2,D-1,-1.0,train,12,7706.0
+participant_2_D-1,T Reg,participant_2,D-1,-1.0,train,16,8221.0
+participant_2_D-1,cDC2,participant_2,D-1,-1.0,train,15,53517.0
+participant_2_D-1,cDC3,participant_2,D-1,-1.0,train,11,33407.0
+participant_2_D10,B Naive,participant_2,D10,10.0,train,16,11966.0
+participant_2_D10,Monocyte CD14+,participant_2,D10,10.0,train,78,147892.0
+participant_2_D10,NK,participant_2,D10,10.0,train,40,26237.0
+participant_2_D10,T CD4 CTL,participant_2,D10,10.0,train,14,9821.0
+participant_2_D10,T CD4 Helper,participant_2,D10,10.0,train,60,48176.0
+participant_2_D10,T CD4 Naive,participant_2,D10,10.0,train,212,101523.0
+participant_2_D10,T CD8 CTL,participant_2,D10,10.0,train,67,66277.0
+participant_2_D10,T CD8 Memory,participant_2,D10,10.0,train,14,7656.0
+participant_2_D10,T CD8 Naive,participant_2,D10,10.0,train,57,31619.0
+participant_2_D10,T G/D,participant_2,D10,10.0,train,16,10800.0
+participant_2_D10,T MAI,participant_2,D10,10.0,train,17,11309.0
+participant_2_D10,T Reg,participant_2,D10,10.0,train,13,18350.0
+participant_2_D10,pDC,participant_2,D10,10.0,train,15,25502.0
+participant_2_D14,B Naive,participant_2,D14,14.0,train,27,16850.0
+participant_2_D14,B Non-Switched Memory,participant_2,D14,14.0,train,12,20683.0
+participant_2_D14,B Switched Memory,participant_2,D14,14.0,train,13,16147.0
+participant_2_D14,Monocyte CD14+,participant_2,D14,14.0,train,223,481359.0
+participant_2_D14,NK,participant_2,D14,14.0,train,20,13047.0
+participant_2_D14,T CD4 Helper,participant_2,D14,14.0,train,74,46681.0
+participant_2_D14,T CD4 Naive,participant_2,D14,14.0,train,129,55838.0
+participant_2_D14,T CD8 CTL,participant_2,D14,14.0,train,39,29044.0
+participant_2_D14,T CD8 Memory,participant_2,D14,14.0,train,21,11565.0
+participant_2_D14,T CD8 Naive,participant_2,D14,14.0,train,19,10532.0
+participant_2_D14,T MAI,participant_2,D14,14.0,train,13,9386.0
+participant_2_D14,cDC2,participant_2,D14,14.0,train,17,62398.0
+participant_2_D28,B Naive,participant_2,D28,28.0,train,27,15352.0
+participant_2_D28,B Non-Switched Memory,participant_2,D28,28.0,train,21,18570.0
+participant_2_D28,B Switched Memory,participant_2,D28,28.0,train,23,16366.0
+participant_2_D28,Monocyte CD14+,participant_2,D28,28.0,train,99,169989.0
+participant_2_D28,Monocyte CD16+,participant_2,D28,28.0,train,16,40073.0
+participant_2_D28,NK,participant_2,D28,28.0,train,15,9547.0
+participant_2_D28,T CD4 Helper,participant_2,D28,28.0,train,81,48189.0
+participant_2_D28,T CD4 Naive,participant_2,D28,28.0,train,250,102499.0
+participant_2_D28,T CD8 CTL,participant_2,D28,28.0,train,16,15888.0
+participant_2_D28,T CD8 Memory,participant_2,D28,28.0,train,10,5223.0
+participant_2_D28,T CD8 Naive,participant_2,D28,28.0,train,51,24440.0
+participant_3_D-1,B Naive,participant_3,D-1,-1.0,train,41,25508.0
+participant_3_D-1,Monocyte CD14+,participant_3,D-1,-1.0,train,145,213548.0
+participant_3_D-1,Monocyte CD16+,participant_3,D-1,-1.0,train,37,77176.0
+participant_3_D-1,NK,participant_3,D-1,-1.0,train,53,30780.0
+participant_3_D-1,NK CD56+,participant_3,D-1,-1.0,train,11,8365.0
+participant_3_D-1,T CD4 Helper,participant_3,D-1,-1.0,train,32,15776.0
+participant_3_D-1,T CD4 Naive,participant_3,D-1,-1.0,train,111,42537.0
+participant_3_D-1,T CD8 CTL,participant_3,D-1,-1.0,train,65,37947.0
+participant_3_D-1,T CD8 Memory,participant_3,D-1,-1.0,train,20,11404.0
+participant_3_D-1,T CD8 Naive,participant_3,D-1,-1.0,train,45,18752.0
+participant_3_D-1,T G/D,participant_3,D-1,-1.0,train,26,14264.0
+participant_3_D-1,T MAI,participant_3,D-1,-1.0,train,16,8868.0
+participant_3_D-1,cDC2,participant_3,D-1,-1.0,train,11,32178.0
+participant_3_D10,B Naive,participant_3,D10,10.0,train,45,30730.0
+participant_3_D10,Monocyte CD14+,participant_3,D10,10.0,train,52,94662.0
+participant_3_D10,NK,participant_3,D10,10.0,train,26,18764.0
+participant_3_D10,NK CD56+,participant_3,D10,10.0,train,15,12756.0
+participant_3_D10,T CD4 Helper,participant_3,D10,10.0,train,57,48583.0
+participant_3_D10,T CD4 Naive,participant_3,D10,10.0,train,231,106453.0
+participant_3_D10,T CD8 CTL,participant_3,D10,10.0,train,54,48051.0
+participant_3_D10,T CD8 Memory,participant_3,D10,10.0,train,15,10359.0
+participant_3_D10,T CD8 Naive,participant_3,D10,10.0,train,102,55302.0
+participant_3_D10,T G/D,participant_3,D10,10.0,train,13,7354.0
+participant_3_D14,B Naive,participant_3,D14,14.0,train,46,24843.0
+participant_3_D14,B Non-Switched Memory,participant_3,D14,14.0,train,10,6051.0
+participant_3_D14,B Switched Memory,participant_3,D14,14.0,train,15,8021.0
+participant_3_D14,Monocyte CD14+,participant_3,D14,14.0,train,198,282442.0
+participant_3_D14,Monocyte CD16+,participant_3,D14,14.0,train,11,20083.0
+participant_3_D14,NK,participant_3,D14,14.0,train,13,6942.0
+participant_3_D14,T CD4 Helper,participant_3,D14,14.0,train,61,37513.0
+participant_3_D14,T CD4 Naive,participant_3,D14,14.0,train,122,40541.0
+participant_3_D14,T CD8 CTL,participant_3,D14,14.0,train,43,35332.0
+participant_3_D14,T CD8 Memory,participant_3,D14,14.0,train,24,10551.0
+participant_3_D14,T CD8 Naive,participant_3,D14,14.0,train,52,19651.0
+participant_3_D14,T G/D,participant_3,D14,14.0,train,10,4854.0
+participant_3_D14,T MAI,participant_3,D14,14.0,train,17,7740.0
+participant_3_D28,B Naive,participant_3,D28,28.0,train,45,29687.0
+participant_3_D28,B Switched Memory,participant_3,D28,28.0,train,16,13533.0
+participant_3_D28,Monocyte CD14+,participant_3,D28,28.0,train,218,328342.0
+participant_3_D28,Monocyte CD16+,participant_3,D28,28.0,train,50,114869.0
+participant_3_D28,NK,participant_3,D28,28.0,train,29,17753.0
+participant_3_D28,NK CD56+,participant_3,D28,28.0,train,12,7092.0
+participant_3_D28,T CD4 Helper,participant_3,D28,28.0,train,31,18358.0
+participant_3_D28,T CD4 Naive,participant_3,D28,28.0,train,85,33795.0
+participant_3_D28,T CD8 CTL,participant_3,D28,28.0,train,47,29287.0
+participant_3_D28,T CD8 Memory,participant_3,D28,28.0,train,10,6075.0
+participant_3_D28,T CD8 Naive,participant_3,D28,28.0,train,43,18977.0
+participant_3_D28,T G/D,participant_3,D28,28.0,train,18,9488.0
+participant_3_D28,cDC2,participant_3,D28,28.0,train,16,53507.0
+participant_3_D3,B Naive,participant_3,D3,3.0,train,61,32338.0
+participant_3_D3,B Switched Memory,participant_3,D3,3.0,train,11,6093.0
+participant_3_D3,Monocyte CD14+,participant_3,D3,3.0,train,230,321068.0
+participant_3_D3,Monocyte CD16+,participant_3,D3,3.0,train,40,59056.0
+participant_3_D3,NK,participant_3,D3,3.0,train,23,13894.0
+participant_3_D3,T CD4 Helper,participant_3,D3,3.0,train,50,29032.0
+participant_3_D3,T CD4 Naive,participant_3,D3,3.0,train,71,24773.0
+participant_3_D3,T CD8 CTL,participant_3,D3,3.0,train,47,25950.0
+participant_3_D3,T CD8 Naive,participant_3,D3,3.0,train,19,6756.0
+participant_3_D3,T G/D,participant_3,D3,3.0,train,13,6200.0
+participant_3_D3,T MAI,participant_3,D3,3.0,train,14,8821.0
+participant_3_D3,cDC2,participant_3,D3,3.0,train,16,42167.0
+participant_3_D3,pDC,participant_3,D3,3.0,train,26,31997.0
+participant_3_D7,B Naive,participant_3,D7,7.0,val,80,58988.0
+participant_3_D7,Monocyte CD14+,participant_3,D7,7.0,val,29,82291.0
+participant_3_D7,NK,participant_3,D7,7.0,val,57,48047.0
+participant_3_D7,NK CD56+,participant_3,D7,7.0,val,14,11405.0
+participant_3_D7,T CD4 Helper,participant_3,D7,7.0,val,56,41858.0
+participant_3_D7,T CD4 Naive,participant_3,D7,7.0,val,163,77112.0
+participant_3_D7,T CD8 CTL,participant_3,D7,7.0,val,88,75593.0
+participant_3_D7,T CD8 Memory,participant_3,D7,7.0,val,18,12389.0
+participant_3_D7,T CD8 Naive,participant_3,D7,7.0,val,64,36268.0
+participant_3_D7,T G/D,participant_3,D7,7.0,val,19,14250.0
+participant_3_D7,T MAI,participant_3,D7,7.0,val,35,24579.0
+participant_4_D-1,B Naive,participant_4,D-1,-1.0,train,60,33274.0
+participant_4_D-1,B Non-Switched Memory,participant_4,D-1,-1.0,train,26,26953.0
+participant_4_D-1,B Switched Memory,participant_4,D-1,-1.0,train,21,16568.0
+participant_4_D-1,Monocyte CD14+,participant_4,D-1,-1.0,train,290,446792.0
+participant_4_D-1,Monocyte CD16+,participant_4,D-1,-1.0,train,23,60151.0
+participant_4_D-1,NK,participant_4,D-1,-1.0,train,68,33087.0
+participant_4_D-1,T CD4 Helper,participant_4,D-1,-1.0,train,19,8965.0
+participant_4_D-1,T CD4 Naive,participant_4,D-1,-1.0,train,52,18496.0
+participant_4_D-1,T CD8 Memory,participant_4,D-1,-1.0,train,16,8015.0
+participant_4_D-1,T CD8 Naive,participant_4,D-1,-1.0,train,26,9202.0
+participant_4_D-1,cDC3,participant_4,D-1,-1.0,train,10,23387.0
+participant_4_D10,B Naive,participant_4,D10,10.0,train,16,10018.0
+participant_4_D10,Monocyte CD14+,participant_4,D10,10.0,train,172,292935.0
+participant_4_D10,Monocyte CD16+,participant_4,D10,10.0,train,26,55920.0
+participant_4_D10,NK,participant_4,D10,10.0,train,108,60676.0
+participant_4_D10,NK CD56+,participant_4,D10,10.0,train,11,9600.0
+participant_4_D10,T CD4 Helper,participant_4,D10,10.0,train,61,76810.0
+participant_4_D10,T CD4 Naive,participant_4,D10,10.0,train,111,50124.0
+participant_4_D10,T CD8 CTL,participant_4,D10,10.0,train,23,25927.0
+participant_4_D10,T CD8 Memory,participant_4,D10,10.0,train,20,11848.0
+participant_4_D10,T CD8 Naive,participant_4,D10,10.0,train,13,7304.0
+participant_4_D10,T MAI,participant_4,D10,10.0,train,30,21147.0
+participant_4_D10,T Reg,participant_4,D10,10.0,train,16,32449.0
+participant_4_D10,cDC2,participant_4,D10,10.0,train,14,56859.0
+participant_4_D14,B Naive,participant_4,D14,14.0,train,36,19398.0
+participant_4_D14,B Switched Memory,participant_4,D14,14.0,train,10,6899.0
+participant_4_D14,Monocyte CD14+,participant_4,D14,14.0,train,81,141379.0
+participant_4_D14,NK,participant_4,D14,14.0,train,47,27125.0
+participant_4_D14,Plasma Cell,participant_4,D14,14.0,train,15,156447.0
+participant_4_D14,T CD4 Helper,participant_4,D14,14.0,train,64,41628.0
+participant_4_D14,T CD4 Naive,participant_4,D14,14.0,train,196,63598.0
+participant_4_D14,T CD8 CTL,participant_4,D14,14.0,train,13,25164.0
+participant_4_D14,T CD8 Memory,participant_4,D14,14.0,train,22,10013.0
+participant_4_D14,T CD8 Naive,participant_4,D14,14.0,train,51,19506.0
+participant_4_D14,T G/D,participant_4,D14,14.0,train,20,11531.0
+participant_4_D14,T MAI,participant_4,D14,14.0,train,41,22079.0
+participant_4_D14,T Reg,participant_4,D14,14.0,train,32,19434.0
+participant_4_D28,B Naive,participant_4,D28,28.0,train,34,25938.0
+participant_4_D28,B Non-Switched Memory,participant_4,D28,28.0,train,10,10541.0
+participant_4_D28,B Switched Memory,participant_4,D28,28.0,train,20,17087.0
+participant_4_D28,Monocyte CD14+,participant_4,D28,28.0,train,238,367891.0
+participant_4_D28,Monocyte CD16+,participant_4,D28,28.0,train,25,55899.0
+participant_4_D28,NK,participant_4,D28,28.0,train,44,26622.0
+participant_4_D28,T CD4 Helper,participant_4,D28,28.0,train,46,26462.0
+participant_4_D28,T CD4 Naive,participant_4,D28,28.0,train,101,38884.0
+participant_4_D28,T CD8 Memory,participant_4,D28,28.0,train,11,6418.0
+participant_4_D28,T CD8 Naive,participant_4,D28,28.0,train,46,22579.0
+participant_4_D28,T MAI,participant_4,D28,28.0,train,22,14041.0
+participant_4_D28,T Reg,participant_4,D28,28.0,train,12,10230.0
+participant_4_D28,cDC2,participant_4,D28,28.0,train,13,44897.0
+participant_4_D28,pDC,participant_4,D28,28.0,train,10,15751.0
+participant_4_D3,B Naive,participant_4,D3,3.0,train,49,36086.0
+participant_4_D3,B Switched Memory,participant_4,D3,3.0,train,10,10041.0
+participant_4_D3,Monocyte CD14+,participant_4,D3,3.0,train,164,463210.0
+participant_4_D3,NK,participant_4,D3,3.0,train,40,36320.0
+participant_4_D3,T CD4 Helper,participant_4,D3,3.0,train,37,27365.0
+participant_4_D3,T CD4 Naive,participant_4,D3,3.0,train,98,46093.0
+participant_4_D3,T CD8 CTL,participant_4,D3,3.0,train,12,8542.0
+participant_4_D3,T CD8 Memory,participant_4,D3,3.0,train,20,12704.0
+participant_4_D3,T CD8 Naive,participant_4,D3,3.0,train,12,6672.0
+participant_4_D7,Monocyte CD14+,participant_4,D7,7.0,train,20,24905.0
+participant_4_D7,NK,participant_4,D7,7.0,train,31,14391.0
+participant_4_D7,T CD4 Helper,participant_4,D7,7.0,train,174,107384.0
+participant_4_D7,T CD4 Naive,participant_4,D7,7.0,train,60,24133.0
+participant_4_D7,T CD8 CTL,participant_4,D7,7.0,train,17,9471.0
+participant_4_D7,T CD8 Memory,participant_4,D7,7.0,train,14,7311.0
+participant_4_D7,T G/D,participant_4,D7,7.0,train,34,17328.0
+participant_4_D7,T MAI,participant_4,D7,7.0,train,72,38519.0
+participant_4_D7,cDC2,participant_4,D7,7.0,train,17,39703.0
+participant_5_D-1,B Naive,participant_5,D-1,-1.0,train,41,22576.0
+participant_5_D-1,B Non-Switched Memory,participant_5,D-1,-1.0,train,38,31883.0
+participant_5_D-1,B Switched Memory,participant_5,D-1,-1.0,train,21,16603.0
+participant_5_D-1,Monocyte CD14+,participant_5,D-1,-1.0,train,126,214961.0
+participant_5_D-1,Monocyte CD16+,participant_5,D-1,-1.0,train,18,30494.0
+participant_5_D-1,NK,participant_5,D-1,-1.0,train,65,34550.0
+participant_5_D-1,T CD4 Helper,participant_5,D-1,-1.0,train,82,40311.0
+participant_5_D-1,T CD4 Naive,participant_5,D-1,-1.0,train,109,40348.0
+participant_5_D-1,T CD8 Memory,participant_5,D-1,-1.0,train,23,10499.0
+participant_5_D-1,T CD8 Naive,participant_5,D-1,-1.0,train,58,22395.0
+participant_5_D-1,T G/D,participant_5,D-1,-1.0,train,14,7462.0
+participant_5_D-1,T Reg,participant_5,D-1,-1.0,train,18,9683.0
+participant_5_D-1,cDC2,participant_5,D-1,-1.0,train,11,35705.0
+participant_5_D10,B Naive,participant_5,D10,10.0,train,20,13876.0
+participant_5_D10,B Non-Switched Memory,participant_5,D10,10.0,train,10,10771.0
+participant_5_D10,Monocyte CD14+,participant_5,D10,10.0,train,180,303644.0
+participant_5_D10,Monocyte CD16+,participant_5,D10,10.0,train,28,68557.0
+participant_5_D10,NK,participant_5,D10,10.0,train,80,47627.0
+participant_5_D10,T CD4 Helper,participant_5,D10,10.0,train,87,59150.0
+participant_5_D10,T CD4 Naive,participant_5,D10,10.0,train,68,28006.0
+participant_5_D10,T CD8 CTL,participant_5,D10,10.0,train,13,16349.0
+participant_5_D10,T CD8 Memory,participant_5,D10,10.0,train,32,20663.0
+participant_5_D10,T CD8 Naive,participant_5,D10,10.0,train,36,17968.0
+participant_5_D10,T G/D,participant_5,D10,10.0,train,19,12697.0
+participant_5_D10,T MAI,participant_5,D10,10.0,train,11,6527.0
+participant_5_D10,T Reg,participant_5,D10,10.0,train,24,31351.0
+participant_5_D10,cDC2,participant_5,D10,10.0,train,20,70777.0
+participant_5_D14,B Naive,participant_5,D14,14.0,train,44,29447.0
+participant_5_D14,B Non-Switched Memory,participant_5,D14,14.0,train,13,12577.0
+participant_5_D14,Monocyte CD14+,participant_5,D14,14.0,train,108,207069.0
+participant_5_D14,Monocyte CD16+,participant_5,D14,14.0,train,12,24824.0
+participant_5_D14,NK,participant_5,D14,14.0,train,96,60041.0
+participant_5_D14,T CD4 Helper,participant_5,D14,14.0,train,76,42593.0
+participant_5_D14,T CD4 Naive,participant_5,D14,14.0,train,107,39106.0
+participant_5_D14,T CD8 Memory,participant_5,D14,14.0,train,30,16615.0
+participant_5_D14,T CD8 Naive,participant_5,D14,14.0,train,84,34901.0
+participant_5_D14,T Reg,participant_5,D14,14.0,train,21,10308.0
+participant_5_D14,cDC2,participant_5,D14,14.0,train,17,61300.0
+participant_5_D28,B Naive,participant_5,D28,28.0,train,36,23893.0
+participant_5_D28,B Non-Switched Memory,participant_5,D28,28.0,train,26,28117.0
+participant_5_D28,B Switched Memory,participant_5,D28,28.0,train,10,8030.0
+participant_5_D28,Monocyte CD14+,participant_5,D28,28.0,train,138,267559.0
+participant_5_D28,Monocyte CD16+,participant_5,D28,28.0,train,27,67950.0
+participant_5_D28,NK,participant_5,D28,28.0,train,96,51469.0
+participant_5_D28,T CD4 Helper,participant_5,D28,28.0,train,83,49903.0
+participant_5_D28,T CD4 Naive,participant_5,D28,28.0,train,75,32926.0
+participant_5_D28,T CD8 Memory,participant_5,D28,28.0,train,23,12669.0
+participant_5_D28,T CD8 Naive,participant_5,D28,28.0,train,60,27808.0
+participant_5_D28,T G/D,participant_5,D28,28.0,train,14,8226.0
+participant_5_D28,T MAI,participant_5,D28,28.0,train,14,8756.0
+participant_5_D28,T Reg,participant_5,D28,28.0,train,17,25357.0
+participant_5_D3,B Naive,participant_5,D3,3.0,train,40,27315.0
+participant_5_D3,B Non-Switched Memory,participant_5,D3,3.0,train,15,15704.0
+participant_5_D3,Monocyte CD14+,participant_5,D3,3.0,train,339,779423.0
+participant_5_D3,Monocyte CD16+,participant_5,D3,3.0,train,22,60867.0
+participant_5_D3,NK,participant_5,D3,3.0,train,17,13308.0
+participant_5_D3,T CD4 Helper,participant_5,D3,3.0,train,53,35686.0
+participant_5_D3,T CD4 Naive,participant_5,D3,3.0,train,73,33772.0
+participant_5_D3,T CD8 Naive,participant_5,D3,3.0,train,28,14668.0
+participant_5_D3,cDC2,participant_5,D3,3.0,train,13,57487.0
+participant_6_D-1,B Naive,participant_6,D-1,-1.0,train,13,7239.0
+participant_6_D-1,Monocyte CD14+,participant_6,D-1,-1.0,train,226,417490.0
+participant_6_D-1,Monocyte CD16+,participant_6,D-1,-1.0,train,38,85854.0
+participant_6_D-1,NK,participant_6,D-1,-1.0,train,85,47540.0
+participant_6_D-1,T CD4 Helper,participant_6,D-1,-1.0,train,40,18811.0
+participant_6_D-1,T CD4 Naive,participant_6,D-1,-1.0,train,115,36690.0
+participant_6_D-1,T CD8 CTL,participant_6,D-1,-1.0,train,18,9313.0
+participant_6_D-1,T CD8 Memory,participant_6,D-1,-1.0,train,24,11843.0
+participant_6_D-1,T CD8 Naive,participant_6,D-1,-1.0,train,27,9213.0
+participant_6_D-1,T G/D,participant_6,D-1,-1.0,train,27,13550.0
+participant_6_D-1,cDC2,participant_6,D-1,-1.0,train,15,46416.0
+participant_6_D10,B Naive,participant_6,D10,10.0,train,22,12724.0
+participant_6_D10,Monocyte CD14+,participant_6,D10,10.0,train,132,227981.0
+participant_6_D10,Monocyte CD16+,participant_6,D10,10.0,train,20,48157.0
+participant_6_D10,NK,participant_6,D10,10.0,train,66,35074.0
+participant_6_D10,NK CD56+,participant_6,D10,10.0,train,10,6609.0
+participant_6_D10,T CD4 Helper,participant_6,D10,10.0,train,83,73419.0
+participant_6_D10,T CD4 Naive,participant_6,D10,10.0,train,121,44252.0
+participant_6_D10,T CD8 CTL,participant_6,D10,10.0,train,65,151189.0
+participant_6_D10,T CD8 Memory,participant_6,D10,10.0,train,25,11528.0
+participant_6_D10,T CD8 Naive,participant_6,D10,10.0,train,19,7636.0
+participant_6_D10,T G/D,participant_6,D10,10.0,train,30,16177.0
+participant_6_D10,T Reg,participant_6,D10,10.0,train,16,8300.0
+participant_6_D10,pDC,participant_6,D10,10.0,train,12,19632.0
+participant_6_D14,B Naive,participant_6,D14,14.0,train,22,13225.0
+participant_6_D14,B Non-Switched Memory,participant_6,D14,14.0,train,13,10900.0
+participant_6_D14,Monocyte CD14+,participant_6,D14,14.0,train,209,375827.0
+participant_6_D14,Monocyte CD16+,participant_6,D14,14.0,train,19,50174.0
+participant_6_D14,NK,participant_6,D14,14.0,train,35,16791.0
+participant_6_D14,T CD4 Helper,participant_6,D14,14.0,train,54,25599.0
+participant_6_D14,T CD4 Naive,participant_6,D14,14.0,train,154,53305.0
+participant_6_D14,T CD8 CTL,participant_6,D14,14.0,train,18,13820.0
+participant_6_D14,T CD8 Memory,participant_6,D14,14.0,train,17,7670.0
+participant_6_D14,T CD8 Naive,participant_6,D14,14.0,train,35,14131.0
+participant_6_D14,T G/D,participant_6,D14,14.0,train,31,15685.0
+participant_6_D14,T Reg,participant_6,D14,14.0,train,12,6716.0
+participant_6_D28,B Naive,participant_6,D28,28.0,train,12,9415.0
+participant_6_D28,Monocyte CD14+,participant_6,D28,28.0,train,399,986805.0
+participant_6_D28,Monocyte CD16+,participant_6,D28,28.0,train,48,126198.0
+participant_6_D28,NK,participant_6,D28,28.0,train,23,16216.0
+participant_6_D28,T CD4 Helper,participant_6,D28,28.0,train,12,10005.0
+participant_6_D28,T CD4 Naive,participant_6,D28,28.0,train,49,20802.0
+participant_6_D28,T CD8 CTL,participant_6,D28,28.0,train,10,6035.0
+participant_6_D28,T CD8 Memory,participant_6,D28,28.0,train,15,7695.0
+participant_6_D28,T CD8 Naive,participant_6,D28,28.0,train,19,8188.0
+participant_6_D28,T G/D,participant_6,D28,28.0,train,16,9062.0
+participant_6_D28,cDC2,participant_6,D28,28.0,train,14,50782.0
+participant_6_D28,pDC,participant_6,D28,28.0,train,13,16707.0
+participant_7_D-1,B Naive,participant_7,D-1,-1.0,train,96,62673.0
+participant_7_D-1,B Non-Switched Memory,participant_7,D-1,-1.0,train,22,18226.0
+participant_7_D-1,Monocyte CD14+,participant_7,D-1,-1.0,train,85,152170.0
+participant_7_D-1,Monocyte CD16+,participant_7,D-1,-1.0,train,15,42811.0
+participant_7_D-1,NK,participant_7,D-1,-1.0,train,51,34594.0
+participant_7_D-1,T CD4 Helper,participant_7,D-1,-1.0,train,70,45517.0
+participant_7_D-1,T CD4 Naive,participant_7,D-1,-1.0,train,145,63164.0
+participant_7_D-1,T CD8 Memory,participant_7,D-1,-1.0,train,28,17846.0
+participant_7_D-1,T CD8 Naive,participant_7,D-1,-1.0,train,88,45070.0
+participant_7_D-1,T MAI,participant_7,D-1,-1.0,train,14,10515.0
+participant_7_D-1,T Reg,participant_7,D-1,-1.0,train,10,4623.0
+participant_7_D10,B Naive,participant_7,D10,10.0,train,61,41181.0
+participant_7_D10,B Non-Switched Memory,participant_7,D10,10.0,train,14,13941.0
+participant_7_D10,Monocyte CD14+,participant_7,D10,10.0,train,97,162804.0
+participant_7_D10,Monocyte CD16+,participant_7,D10,10.0,train,49,119480.0
+participant_7_D10,NK,participant_7,D10,10.0,train,119,82300.0
+participant_7_D10,T CD4 Helper,participant_7,D10,10.0,train,55,34056.0
+participant_7_D10,T CD4 Naive,participant_7,D10,10.0,train,101,44480.0
+participant_7_D10,T CD8 CTL,participant_7,D10,10.0,train,13,11365.0
+participant_7_D10,T CD8 Memory,participant_7,D10,10.0,train,14,8788.0
+participant_7_D10,T CD8 Naive,participant_7,D10,10.0,train,56,27713.0
+participant_7_D10,T G/D,participant_7,D10,10.0,train,11,6201.0
+participant_7_D10,T MAI,participant_7,D10,10.0,train,12,9264.0
+participant_7_D10,T Reg,participant_7,D10,10.0,train,15,7753.0
+participant_7_D10,cDC2,participant_7,D10,10.0,train,11,38200.0
+participant_7_D14,B Naive,participant_7,D14,14.0,train,45,26566.0
+participant_7_D14,B Non-Switched Memory,participant_7,D14,14.0,train,11,8423.0
+participant_7_D14,Monocyte CD14+,participant_7,D14,14.0,train,212,293807.0
+participant_7_D14,Monocyte CD16+,participant_7,D14,14.0,train,55,96558.0
+participant_7_D14,NK,participant_7,D14,14.0,train,40,22022.0
+participant_7_D14,T CD4 Helper,participant_7,D14,14.0,train,75,40894.0
+participant_7_D14,T CD4 Naive,participant_7,D14,14.0,train,73,25172.0
+participant_7_D14,T CD8 Memory,participant_7,D14,14.0,train,17,7740.0
+participant_7_D14,T CD8 Naive,participant_7,D14,14.0,train,36,14961.0
+participant_7_D14,T MAI,participant_7,D14,14.0,train,14,6613.0
+participant_7_D14,cDC2,participant_7,D14,14.0,train,20,48551.0
+participant_7_D14,pDC,participant_7,D14,14.0,train,10,14480.0
+participant_7_D3,B Naive,participant_7,D3,3.0,train,82,52866.0
+participant_7_D3,B Non-Switched Memory,participant_7,D3,3.0,train,25,21121.0
+participant_7_D3,B Switched Memory,participant_7,D3,3.0,train,16,18948.0
+participant_7_D3,Monocyte CD14+,participant_7,D3,3.0,train,81,139110.0
+participant_7_D3,Monocyte CD16+,participant_7,D3,3.0,train,24,53426.0
+participant_7_D3,NK,participant_7,D3,3.0,train,88,62998.0
+participant_7_D3,NK CD56+,participant_7,D3,3.0,train,10,9214.0
+participant_7_D3,T CD4 Helper,participant_7,D3,3.0,train,63,36834.0
+participant_7_D3,T CD4 Naive,participant_7,D3,3.0,train,131,56977.0
+participant_7_D3,T CD8 CTL,participant_7,D3,3.0,train,17,11224.0
+participant_7_D3,T CD8 Memory,participant_7,D3,3.0,train,12,7487.0
+participant_7_D3,T CD8 Naive,participant_7,D3,3.0,train,54,28314.0
+participant_7_D3,T MAI,participant_7,D3,3.0,train,20,13622.0
+participant_7_D7,B Naive,participant_7,D7,7.0,train,69,44177.0
+participant_7_D7,B Non-Switched Memory,participant_7,D7,7.0,train,11,9483.0
+participant_7_D7,Monocyte CD14+,participant_7,D7,7.0,train,226,357720.0
+participant_7_D7,Monocyte CD16+,participant_7,D7,7.0,train,33,68010.0
+participant_7_D7,NK,participant_7,D7,7.0,train,50,31521.0
+participant_7_D7,T CD4 Helper,participant_7,D7,7.0,train,73,45735.0
+participant_7_D7,T CD4 Naive,participant_7,D7,7.0,train,61,24894.0
+participant_7_D7,T CD8 CTL,participant_7,D7,7.0,train,14,7665.0
+participant_7_D7,T CD8 Memory,participant_7,D7,7.0,train,21,12615.0
+participant_7_D7,T CD8 Naive,participant_7,D7,7.0,train,47,23202.0
+participant_7_D7,cDC2,participant_7,D7,7.0,train,11,31152.0
+participant_8_D-1,B Naive,participant_8,D-1,-1.0,train,40,21857.0
+participant_8_D-1,B Non-Switched Memory,participant_8,D-1,-1.0,train,26,21231.0
+participant_8_D-1,B Switched Memory,participant_8,D-1,-1.0,train,26,15665.0
+participant_8_D-1,Monocyte CD14+,participant_8,D-1,-1.0,train,117,150331.0
+participant_8_D-1,Monocyte CD16+,participant_8,D-1,-1.0,train,27,45012.0
+participant_8_D-1,NK,participant_8,D-1,-1.0,train,23,12135.0
+participant_8_D-1,T CD4 Helper,participant_8,D-1,-1.0,train,55,28555.0
+participant_8_D-1,T CD4 Naive,participant_8,D-1,-1.0,train,84,29334.0
+participant_8_D-1,T CD8 CTL,participant_8,D-1,-1.0,train,59,32067.0
+participant_8_D-1,T CD8 Memory,participant_8,D-1,-1.0,train,35,19096.0
+participant_8_D-1,T CD8 Naive,participant_8,D-1,-1.0,train,58,22571.0
+participant_8_D-1,T G/D,participant_8,D-1,-1.0,train,27,13804.0
+participant_8_D-1,T MAI,participant_8,D-1,-1.0,train,22,12416.0
+participant_8_D-1,cDC2,participant_8,D-1,-1.0,train,15,35562.0
+participant_8_D10,B Naive,participant_8,D10,10.0,train,33,16925.0
+participant_8_D10,B Non-Switched Memory,participant_8,D10,10.0,train,25,17683.0
+participant_8_D10,B Switched Memory,participant_8,D10,10.0,train,19,14321.0
+participant_8_D10,Monocyte CD14+,participant_8,D10,10.0,train,193,260701.0
+participant_8_D10,Monocyte CD16+,participant_8,D10,10.0,train,23,44147.0
+participant_8_D10,NK,participant_8,D10,10.0,train,21,12355.0
+participant_8_D10,NKT,participant_8,D10,10.0,train,10,5486.0
+participant_8_D10,T CD4 Helper,participant_8,D10,10.0,train,57,31284.0
+participant_8_D10,T CD4 Naive,participant_8,D10,10.0,train,57,22921.0
+participant_8_D10,T CD8 CTL,participant_8,D10,10.0,train,73,42294.0
+participant_8_D10,T CD8 Memory,participant_8,D10,10.0,train,32,17880.0
+participant_8_D10,T CD8 Naive,participant_8,D10,10.0,train,34,13855.0
+participant_8_D10,T G/D,participant_8,D10,10.0,train,33,18130.0
+participant_8_D10,cDC2,participant_8,D10,10.0,train,13,38813.0
+participant_8_D14,B Naive,participant_8,D14,14.0,train,26,17234.0
+participant_8_D14,B Non-Switched Memory,participant_8,D14,14.0,train,31,26117.0
+participant_8_D14,B Switched Memory,participant_8,D14,14.0,train,19,16780.0
+participant_8_D14,Monocyte CD14+,participant_8,D14,14.0,train,139,206577.0
+participant_8_D14,Monocyte CD16+,participant_8,D14,14.0,train,32,73649.0
+participant_8_D14,NK,participant_8,D14,14.0,train,38,23091.0
+participant_8_D14,NKT,participant_8,D14,14.0,train,19,12336.0
+participant_8_D14,T CD4 Helper,participant_8,D14,14.0,train,39,21533.0
+participant_8_D14,T CD4 Naive,participant_8,D14,14.0,train,58,21858.0
+participant_8_D14,T CD8 CTL,participant_8,D14,14.0,train,85,51441.0
+participant_8_D14,T CD8 Memory,participant_8,D14,14.0,train,26,14849.0
+participant_8_D14,T CD8 Naive,participant_8,D14,14.0,train,39,17185.0
+participant_8_D14,T G/D,participant_8,D14,14.0,train,34,21397.0
+participant_8_D14,T MAI,participant_8,D14,14.0,train,13,7272.0
+participant_8_D14,T Reg,participant_8,D14,14.0,train,11,5217.0
+participant_8_D14,cDC2,participant_8,D14,14.0,train,15,48788.0
+participant_8_D28,B Naive,participant_8,D28,28.0,train,27,17729.0
+participant_8_D28,B Non-Switched Memory,participant_8,D28,28.0,train,42,37128.0
+participant_8_D28,B Switched Memory,participant_8,D28,28.0,train,38,31918.0
+participant_8_D28,Monocyte CD14+,participant_8,D28,28.0,train,152,263915.0
+participant_8_D28,Monocyte CD16+,participant_8,D28,28.0,train,31,77260.0
+participant_8_D28,NK,participant_8,D28,28.0,train,60,38377.0
+participant_8_D28,NKT,participant_8,D28,28.0,train,17,11926.0
+participant_8_D28,T CD4 Helper,participant_8,D28,28.0,train,25,14378.0
+participant_8_D28,T CD4 Naive,participant_8,D28,28.0,train,46,19314.0
+participant_8_D28,T CD8 CTL,participant_8,D28,28.0,train,89,55557.0
+participant_8_D28,T CD8 Memory,participant_8,D28,28.0,train,30,18435.0
+participant_8_D28,T CD8 Naive,participant_8,D28,28.0,train,33,14672.0
+participant_8_D28,T G/D,participant_8,D28,28.0,train,30,18209.0
+participant_8_D3,B Naive,participant_8,D3,3.0,test,70,45497.0
+participant_8_D3,B Non-Switched Memory,participant_8,D3,3.0,test,47,33018.0
+participant_8_D3,B Switched Memory,participant_8,D3,3.0,test,23,17264.0
+participant_8_D3,Monocyte CD14+,participant_8,D3,3.0,test,73,130611.0
+participant_8_D3,Monocyte CD16+,participant_8,D3,3.0,test,10,22024.0
+participant_8_D3,NK,participant_8,D3,3.0,test,37,25069.0
+participant_8_D3,NKT,participant_8,D3,3.0,test,14,9728.0
+participant_8_D3,T CD4 Helper,participant_8,D3,3.0,test,56,29595.0
+participant_8_D3,T CD4 Naive,participant_8,D3,3.0,test,76,27978.0
+participant_8_D3,T CD8 CTL,participant_8,D3,3.0,test,90,61570.0
+participant_8_D3,T CD8 Memory,participant_8,D3,3.0,test,24,13373.0
+participant_8_D3,T CD8 Naive,participant_8,D3,3.0,test,54,21330.0
+participant_8_D3,T G/D,participant_8,D3,3.0,test,33,22649.0
+participant_8_D3,T MAI,participant_8,D3,3.0,test,22,12383.0
+participant_8_D7,B Naive,participant_8,D7,7.0,train,51,30570.0
+participant_8_D7,B Non-Switched Memory,participant_8,D7,7.0,train,30,20122.0
+participant_8_D7,B Switched Memory,participant_8,D7,7.0,train,29,21845.0
+participant_8_D7,Monocyte CD14+,participant_8,D7,7.0,train,119,159961.0
+participant_8_D7,Monocyte CD16+,participant_8,D7,7.0,train,15,32561.0
+participant_8_D7,NK,participant_8,D7,7.0,train,37,23797.0
+participant_8_D7,NKT,participant_8,D7,7.0,train,14,8970.0
+participant_8_D7,T CD4 Helper,participant_8,D7,7.0,train,59,30626.0
+participant_8_D7,T CD4 Naive,participant_8,D7,7.0,train,65,24655.0
+participant_8_D7,T CD8 CTL,participant_8,D7,7.0,train,85,51958.0
+participant_8_D7,T CD8 Memory,participant_8,D7,7.0,train,32,17351.0
+participant_8_D7,T CD8 Naive,participant_8,D7,7.0,train,39,16329.0
+participant_8_D7,T G/D,participant_8,D7,7.0,train,25,14715.0
+participant_8_D7,T MAI,participant_8,D7,7.0,train,13,7430.0
+participant_9_D-1,B Naive,participant_9,D-1,-1.0,train,40,22815.0
+participant_9_D-1,B Non-Switched Memory,participant_9,D-1,-1.0,train,23,19135.0
+participant_9_D-1,Monocyte CD14+,participant_9,D-1,-1.0,train,100,138717.0
+participant_9_D-1,Monocyte CD16+,participant_9,D-1,-1.0,train,29,61297.0
+participant_9_D-1,NK,participant_9,D-1,-1.0,train,74,43548.0
+participant_9_D-1,T CD4 Helper,participant_9,D-1,-1.0,train,44,22768.0
+participant_9_D-1,T CD4 Naive,participant_9,D-1,-1.0,train,170,68075.0
+participant_9_D-1,T CD8 Memory,participant_9,D-1,-1.0,train,24,14406.0
+participant_9_D-1,T CD8 Naive,participant_9,D-1,-1.0,train,76,35589.0
+participant_9_D-1,T Reg,participant_9,D-1,-1.0,train,21,23202.0
+participant_9_D-1,cDC2,participant_9,D-1,-1.0,train,12,38978.0
+participant_9_D10,B Naive,participant_9,D10,10.0,train,33,16805.0
+participant_9_D10,B Non-Switched Memory,participant_9,D10,10.0,train,14,10251.0
+participant_9_D10,Monocyte CD14+,participant_9,D10,10.0,train,203,291074.0
+participant_9_D10,Monocyte CD16+,participant_9,D10,10.0,train,40,69955.0
+participant_9_D10,NK,participant_9,D10,10.0,train,74,43633.0
+participant_9_D10,T CD4 Helper,participant_9,D10,10.0,train,38,16442.0
+participant_9_D10,T CD4 Naive,participant_9,D10,10.0,train,110,36304.0
+participant_9_D10,T CD8 CTL,participant_9,D10,10.0,train,12,6578.0
+participant_9_D10,T CD8 Memory,participant_9,D10,10.0,train,14,7749.0
+participant_9_D10,T CD8 Naive,participant_9,D10,10.0,train,48,18360.0
+participant_9_D10,T Reg,participant_9,D10,10.0,train,17,5756.0
+participant_9_D10,cDC2,participant_9,D10,10.0,train,14,37555.0
+participant_9_D10,pDC,participant_9,D10,10.0,train,12,17164.0
+participant_9_D14,B Naive,participant_9,D14,14.0,train,26,14943.0
+participant_9_D14,B Non-Switched Memory,participant_9,D14,14.0,train,12,8225.0
+participant_9_D14,Monocyte CD14+,participant_9,D14,14.0,train,173,233167.0
+participant_9_D14,Monocyte CD16+,participant_9,D14,14.0,train,26,52137.0
+participant_9_D14,NK,participant_9,D14,14.0,train,49,28711.0
+participant_9_D14,T CD4 Helper,participant_9,D14,14.0,train,73,37678.0
+participant_9_D14,T CD4 Naive,participant_9,D14,14.0,train,150,57836.0
+participant_9_D14,T CD8 CTL,participant_9,D14,14.0,train,12,6000.0
+participant_9_D14,T CD8 Memory,participant_9,D14,14.0,train,27,15848.0
+participant_9_D14,T CD8 Naive,participant_9,D14,14.0,train,54,26353.0
+participant_9_D14,cDC2,participant_9,D14,14.0,train,12,39459.0
+participant_9_D28,B Naive,participant_9,D28,28.0,test,16,7794.0
+participant_9_D28,B Non-Switched Memory,participant_9,D28,28.0,test,14,9941.0
+participant_9_D28,Monocyte CD14+,participant_9,D28,28.0,test,195,266697.0
+participant_9_D28,Monocyte CD16+,participant_9,D28,28.0,test,30,51664.0
+participant_9_D28,NK,participant_9,D28,28.0,test,32,18877.0
+participant_9_D28,T CD4 Helper,participant_9,D28,28.0,test,84,50676.0
+participant_9_D28,T CD4 Naive,participant_9,D28,28.0,test,139,54068.0
+participant_9_D28,T CD8 Memory,participant_9,D28,28.0,test,22,11351.0
+participant_9_D28,T CD8 Naive,participant_9,D28,28.0,test,50,21932.0
+participant_9_D28,T Reg,participant_9,D28,28.0,test,13,6713.0
+participant_9_D28,pDC,participant_9,D28,28.0,test,11,16972.0
+participant_9_D3,B Naive,participant_9,D3,3.0,train,24,13258.0
+participant_9_D3,B Non-Switched Memory,participant_9,D3,3.0,train,11,8858.0
+participant_9_D3,B Switched Memory,participant_9,D3,3.0,train,12,8248.0
+participant_9_D3,Monocyte CD14+,participant_9,D3,3.0,train,88,123449.0
+participant_9_D3,Monocyte CD16+,participant_9,D3,3.0,train,35,92348.0
+participant_9_D3,NK,participant_9,D3,3.0,train,62,35312.0
+participant_9_D3,T CD4 Helper,participant_9,D3,3.0,train,71,35504.0
+participant_9_D3,T CD4 Naive,participant_9,D3,3.0,train,185,69229.0
+participant_9_D3,T CD8 CTL,participant_9,D3,3.0,train,11,8203.0
+participant_9_D3,T CD8 Memory,participant_9,D3,3.0,train,23,13062.0
+participant_9_D3,T CD8 Naive,participant_9,D3,3.0,train,78,34837.0
+participant_9_D3,T Reg,participant_9,D3,3.0,train,16,13766.0
+participant_9_D3,cDC2,participant_9,D3,3.0,train,12,37787.0
+participant_9_D3,pDC,participant_9,D3,3.0,train,11,13850.0
+participant_9_D7,B Naive,participant_9,D7,7.0,train,32,20469.0
+participant_9_D7,B Switched Memory,participant_9,D7,7.0,train,10,8625.0
+participant_9_D7,Monocyte CD14+,participant_9,D7,7.0,train,110,224140.0
+participant_9_D7,Monocyte CD16+,participant_9,D7,7.0,train,21,48457.0
+participant_9_D7,NK,participant_9,D7,7.0,train,68,49659.0
+participant_9_D7,NK CD56+,participant_9,D7,7.0,train,12,10374.0
+participant_9_D7,T CD4 Helper,participant_9,D7,7.0,train,64,39935.0
+participant_9_D7,T CD4 Naive,participant_9,D7,7.0,train,178,75963.0
+participant_9_D7,T CD8 CTL,participant_9,D7,7.0,train,12,8313.0
+participant_9_D7,T CD8 Memory,participant_9,D7,7.0,train,23,14252.0
+participant_9_D7,T CD8 Naive,participant_9,D7,7.0,train,67,32610.0
+participant_9_D7,T Reg,participant_9,D7,7.0,train,27,11326.0

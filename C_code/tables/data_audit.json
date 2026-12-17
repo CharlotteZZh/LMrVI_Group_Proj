@@ -1,0 +1,64 @@
+[
+  {
+    "dataset": "main",
+    "n_cells": 49949,
+    "n_genes": 2000,
+    "n_donors": 16,
+    "n_samples": 77,
+    "n_pseudobulks": 899,
+    "split_counts": {
+      "train": 45995,
+      "test": 2636,
+      "val": 1318
+    },
+    "planted": {}
+  },
+  {
+    "dataset": "synth",
+    "n_cells": 10544,
+    "n_genes": 2000,
+    "n_donors": 12,
+    "n_samples": 36,
+    "n_pseudobulks": 296,
+    "split_counts": {
+      "train": 10544
+    },
+    "planted": {
+      "none": 8565,
+      "patient": 958,
+      "time": 732,
+      "specific": 289
+    }
+  },
+  {
+    "dataset": "null",
+    "n_cells": 10544,
+    "n_genes": 2000,
+    "n_donors": 12,
+    "n_samples": 36,
+    "n_pseudobulks": 296,
+    "split_counts": {
+      "train": 10544
+    },
+    "planted": {
+      "none": 10544
+    }
+  },
+  {
+    "dataset": "synth_half",
+    "n_cells": 10544,
+    "n_genes": 2000,
+    "n_donors": 12,
+    "n_samples": 36,
+    "n_pseudobulks": 296,
+    "split_counts": {
+      "train": 10544
+    },
+    "planted": {
+      "none": 8565,
+      "patient": 958,
+      "time": 732,
+      "specific": 289
+    }
+  }
+]

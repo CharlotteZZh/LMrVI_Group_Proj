@@ -1,0 +1,47 @@
+dataset,cell_type,n_train_pseudobulks,n_val_used,n_test_used,n_upper_boundary_genes
+main,B Naive,70,0,0,0
+main,B Non-Switched Memory,40,0,0,3
+main,B Switched Memory,32,0,0,31
+main,Monocyte CD14+,69,0,0,0
+main,Monocyte CD16+,60,0,0,5
+main,NK,71,0,0,0
+main,T CD4 Helper,71,0,0,0
+main,T CD4 Naive,71,0,0,0
+main,T CD8 CTL,47,0,0,4
+main,T CD8 Memory,57,0,0,1
+main,T CD8 Naive,70,0,0,0
+main,T G/D,38,0,0,9
+main,T MAI,34,0,0,5
+main,T Reg,27,0,0,20
+main,cDC2,43,0,0,19
+main,pDC,13,0,0,347
+synth,B Naive,36,0,0,0
+synth,B Non-Switched Memory,10,0,0,249
+synth,Monocyte CD14+,36,0,0,0
+synth,Monocyte CD16+,24,0,0,28
+synth,NK,36,0,0,0
+synth,T CD4 Helper,36,0,0,0
+synth,T CD4 Naive,36,0,0,0
+synth,T CD8 CTL,20,0,0,44
+synth,T CD8 Memory,17,0,0,101
+synth,T CD8 Naive,36,0,0,0
+null,B Naive,36,0,0,0
+null,B Non-Switched Memory,10,0,0,249
+null,Monocyte CD14+,36,0,0,0
+null,Monocyte CD16+,24,0,0,28
+null,NK,36,0,0,0
+null,T CD4 Helper,36,0,0,0
+null,T CD4 Naive,36,0,0,0
+null,T CD8 CTL,20,0,0,44
+null,T CD8 Memory,17,0,0,101
+null,T CD8 Naive,36,0,0,0
+synth_half,B Naive,36,0,0,0
+synth_half,B Non-Switched Memory,10,0,0,249
+synth_half,Monocyte CD14+,36,0,0,0
+synth_half,Monocyte CD16+,24,0,0,28
+synth_half,NK,36,0,0,0
+synth_half,T CD4 Helper,36,0,0,0
+synth_half,T CD4 Naive,36,0,0,0
+synth_half,T CD8 CTL,20,0,0,44
+synth_half,T CD8 Memory,17,0,0,101
+synth_half,T CD8 Naive,36,0,0,0

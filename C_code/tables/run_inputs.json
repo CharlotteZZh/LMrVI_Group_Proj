@@ -1,0 +1,22 @@
+{
+  "project": ".",
+  "data": "data",
+  "normalization": "cell_mean",
+  "sha256": {
+    "inputs_A/split_main.csv": "49ac681c7733d95ea78042e7037f204e46cab5ac7c1c8266a1ba2ea5cf7f5a9e",
+    "inputs_A/split_synth.csv": "fcdf39711c50f5d29943249db2ab03cebd209d9d4895f30b177a56144a562289",
+    "inputs_A/split_null.csv": "52acd938122fe5df904c350d4c6b2dac921da010a0943b53c192cdea699a82ee",
+    "inputs_A/umap_main.csv": "a02995a2c152f1a2ec4ca673f556ba855cc374850004c23e0b76b8d03141d010",
+    "inputs_A/de_genes_main.csv": "117cc67fcc699312ec97c62d1334ede935d117548f9dd8d622a98c8a4a38c688",
+    "inputs_B/lmrvi_split_main.csv": "269e40cad0035afc5e00ab25713750ad8ea7536d43d58cde876c490152d6702d",
+    "inputs_B/lmrvi_split_synth.csv": "d323aec5c08198c8132a5416ca3c2fd8c7bcad9cdf2614f1bb51af88dcd28f92",
+    "inputs_B/lmrvi_split_null.csv": "100389d8260d654efb672220e9d2c35c4a8ef0edb305090c6f3e6479d93bd860",
+    "inputs_B/lmrvi_c0_split_synth.csv": "eea448c474b122700c3a05c154d64956ccbdb0de9517a6152fe77b0dd7c4968a",
+    "inputs_B/lmrvi_c0_split_null.csv": "a095e1391473e14fcec0215e2cad21ed9a97b306e17dc7d7315b2a6cc510c3c8",
+    "inputs_B/lmrvi_test_predictions.csv.gz": "ae64e02e980746a43dfdfe5a2965483c8a1a3864aa36e154507ad736dd17dd94",
+    "data/main.h5ad": "9f5e2906e1d913b90f4baeb13d3aaeb8e2d23956bee428f7507d21234aa4d87c",
+    "data/synth.h5ad": "51ad28c78012f7f55f7913c0534f56013c34c8a86d2dde788801e4e839a3ffcc",
+    "data/null.h5ad": "277a69961f9256e64904a96fb7db0ff6a5f2f1f04b27ffbd7ec2ef925eb4a48e",
+    "data/synth_half.h5ad": "63cdcecfe9e6d8a6889c2cc73ca67a11b3a3b6ff7f9ee22c5431e9631e36eb51"
+  }
+}
