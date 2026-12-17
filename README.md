@@ -140,6 +140,14 @@ The development scripts read the `.h5ad` files from `LMrVI_code/`, so link them 
 for f in main pilot synth synth_half null; do ln -sf ../data/$f.h5ad LMrVI_code/$f.h5ad; done
 ```
 
+**How visits are used.** The shared visit effect `b` is fixed at 0 at the baseline visit (`D-1` for real
+data, `V1` for synthetic data). When time is needed, visit labels are converted to numbers (`D-1` → −1,
+`D3` → 3, …, `D28` → 28), so visits are ordered by time, not alphabetically, and elapsed days are counted
+from baseline (for labels without a number, such as `V1`, give a numeric column through `LMrVI(time_key="day_num")`,
+or `--time-key` in `run_lmrvi_time_holdout.py`). The final runs use `time_mode="discrete"`: each later visit gets its own learned effect
+relative to baseline. Visit order and elapsed days are used by the continuous-time modes
+(`linear`, `interpolate`) and by the temporal-smoothness and random-walk penalties.
+
 **Final LMrVI results (used in the report):** λ = 1, 25 epochs, batch size 512, averaged over seeds 0-2.
 
 ```bash

@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]          # LMrVI_code/
-PROJECT = ROOT.parent                                # 4480FinalProj/
+PROJECT = ROOT.parent                                # project root
 sys.path.insert(0, str(ROOT))
 for name, value in {"JAX_PLATFORMS": "cpu", "NUMBA_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
                     "OPENBLAS_NUM_THREADS": "1"}.items():
