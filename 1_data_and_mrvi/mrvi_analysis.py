@@ -1,15 +1,15 @@
 """Aim 1: vanilla MrVI and its post-hoc patient / time / patient-specific split.
 
-Usage (from the project folder, with lmrvi-env active; <data> = main, pilot, synth, synth_half or null):
-    python mrvi_analysis.py train <data> [--max-epochs N]   # train MrVI, save the checkpoint
-    python mrvi_analysis.py split <data>                    # per-cell split table
-    python mrvi_analysis.py maps  <data>                    # UMAP maps + cell-type summary
-    python mrvi_analysis.py de    <data>                    # DE on the most time-affected cells
-    python mrvi_analysis.py all   <data>                    # train, split, maps, de
+Usage (from the project root folder, with lmrvi-env active; <data> = main, pilot, synth, synth_half or null):
+    python 1_data_and_mrvi/mrvi_analysis.py train <data> [--max-epochs N]   # train MrVI, save the checkpoint
+    python 1_data_and_mrvi/mrvi_analysis.py split <data>                    # per-cell split table
+    python 1_data_and_mrvi/mrvi_analysis.py maps  <data>                    # UMAP maps + cell-type summary
+    python 1_data_and_mrvi/mrvi_analysis.py de    <data>                    # DE on the most time-affected cells
+    python 1_data_and_mrvi/mrvi_analysis.py all   <data>                    # train, split, maps, de
 
-    e.g. python mrvi_analysis.py train pilot --max-epochs 5   (quick test)
-         python mrvi_analysis.py all main                     (real run)
-         python mrvi_analysis.py train synth; python mrvi_analysis.py split synth
+    e.g. python 1_data_and_mrvi/mrvi_analysis.py train pilot --max-epochs 5   (quick test)
+         python 1_data_and_mrvi/mrvi_analysis.py all main                     (real run)
+         python 1_data_and_mrvi/mrvi_analysis.py train synth; python 1_data_and_mrvi/mrvi_analysis.py split synth
 
 Reads data/<data>.h5ad. Writes, with <data> at the end of every file name:
   results/models/<data>/                   trained MrVI checkpoint (local only, not on GitHub)
@@ -75,7 +75,7 @@ from scvi.external import MRVI
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # project root
 DATA = ROOT / "data"
 MODELS = ROOT / "results" / "models"
 TABLES = ROOT / "results" / "tables"

@@ -1,11 +1,11 @@
 """Build every dataset for the project, plus the QC tables for the Methods.
 
-Usage (from the project folder, with lmrvi-env active):
-    python prepare_data.py main    # raw file -> data/main.h5ad
-    python prepare_data.py pilot   # data/main.h5ad -> data/pilot.h5ad
-    python prepare_data.py synth   # data/main.h5ad -> data/synth.h5ad, data/synth_half.h5ad, data/null.h5ad
-    python prepare_data.py qc      # data/main.h5ad -> results/tables/qc_*.csv
-    python prepare_data.py all     # all four, in that order
+Usage (from the project root folder, with lmrvi-env active):
+    python 1_data_and_mrvi/prepare_data.py main    # raw file -> data/main.h5ad
+    python 1_data_and_mrvi/prepare_data.py pilot   # data/main.h5ad -> data/pilot.h5ad
+    python 1_data_and_mrvi/prepare_data.py synth   # data/main.h5ad -> data/synth.h5ad, data/synth_half.h5ad, data/null.h5ad
+    python 1_data_and_mrvi/prepare_data.py qc      # data/main.h5ad -> results/tables/qc_*.csv
+    python 1_data_and_mrvi/prepare_data.py all     # all four, in that order
 
 The raw file is challenge_pbmc_cellxgene_230223.h5ad (Lindeboom et al. 2024, COVID-19 Cell Atlas /
 Human Cell Atlas Data Portal); put it in data/. The data/ folder is not on GitHub (files too big).
@@ -59,7 +59,7 @@ import pandas as pd
 import scanpy as sc
 import scipy.sparse as sp
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # project root
 DATA = ROOT / "data"
 TABLES = ROOT / "results" / "tables"
 RAW = DATA / "challenge_pbmc_cellxgene_230223.h5ad"

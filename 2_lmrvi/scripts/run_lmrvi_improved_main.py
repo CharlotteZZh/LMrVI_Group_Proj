@@ -1,7 +1,7 @@
 """Real-data LMrVI at lambda = 1, averaged over 3 seeds, plus the files the evaluation needs.
 
 Usage (from the project folder, with lmrvi-env active; run run_lmrvi_improved.py first):
-    python LMrVI_code/scripts/run_lmrvi_improved_main.py
+    python 2_lmrvi/scripts/run_lmrvi_improved_main.py
 
 Follows the earlier final pipeline (training cells of data/main.h5ad only, 25 epochs,
 batch 512, admissibility mask from a vanilla MrVI fitted on the same training cells,
@@ -19,7 +19,7 @@ Writes (final, for the evaluation and the report):
   results/tables/lmrvi_celltype_summary_main.csv
   results/figures/lmrvi_umap_shares_main.png   on the same UMAP layout as MrVI (umap_main.csv)
   results/figures/lmrvi_celltype_shares_main.png
-Fits and per-seed files stay in LMrVI_code/outputs/improved/ (local only).
+Fits and per-seed files stay in 2_lmrvi/outputs/improved/ (local only).
 """
 from __future__ import annotations
 

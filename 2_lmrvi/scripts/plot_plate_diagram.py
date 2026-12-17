@@ -1,7 +1,7 @@
 """Plate diagram of LMrVI: (A) generative process, (B) inference.
 
 Usage (from the project folder):
-    python LMrVI_code/scripts/plot_plate_diagram.py
+    python 2_lmrvi/scripts/plot_plate_diagram.py
 Writes results/figures/lmrvi_plate_diagram.png and .pdf.
 Orange = added by LMrVI; grey/navy = inherited from MrVI.
 """

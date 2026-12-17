@@ -1,7 +1,7 @@
 """Try two fixes for LMrVI's weak patient / specific recovery on the fake data.
 
 Usage (from the project folder, with lmrvi-env active):
-    python LMrVI_code/scripts/run_lmrvi_improved.py
+    python 2_lmrvi/scripts/run_lmrvi_improved.py
 
 Fix 1  lambda = 1 instead of 0.1 (same 25 epochs, batch 512 as the earlier final runs).
 Fix 2  "centered" scoring of c, no retraining. For each cell, c's counterfactuals
@@ -20,7 +20,7 @@ vanilla MrVI models in results/models/) and score_recovery() in lmrvi/recovery.p
 of the output table are directly comparable. Seeds 0-2, scored one by one and as an
 ensemble (each cell's variances averaged over the 3 seeds).
 
-Writes LMrVI_code/outputs/improved/ (fits, split tables, metrics.csv).
+Writes 2_lmrvi/outputs/improved/ (fits, split tables, metrics.csv).
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]          # LMrVI_code/
+ROOT = Path(__file__).resolve().parents[1]          # 2_lmrvi/
 PROJECT = ROOT.parent                                # project root
 sys.path.insert(0, str(ROOT))
 for name, value in {"JAX_PLATFORMS": "cpu", "NUMBA_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
