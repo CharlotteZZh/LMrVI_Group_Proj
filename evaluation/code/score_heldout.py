@@ -81,9 +81,9 @@ def main(data, prediction):
         "library_size",
     ]
     if not set(required) <= set(predictions):
-        raise ValueError("Missing B prediction fields")
+        raise ValueError("Missing LMrVI prediction fields")
     if predictions.duplicated(["sample", "cell_type", "gene"]).any():
-        raise ValueError("Duplicate B prediction keys")
+        raise ValueError("Duplicate LMrVI prediction keys")
     numeric = required[5:]
     if not np.isfinite(predictions[numeric]).all().all():
         raise ValueError("Nonfinite prediction data")
@@ -93,7 +93,7 @@ def main(data, prediction):
         atol=1e-8,
         rtol=1e-8,
     ):
-        raise ValueError("B predicted_change inconsistent with level minus baseline")
+        raise ValueError("LMrVI predicted_change inconsistent with level minus baseline")
     genes = pd.read_csv(table_dir / "genes.csv")
     if genes.gene.duplicated().any():
         raise ValueError("Gene symbols are ambiguous")
@@ -131,7 +131,7 @@ def main(data, prediction):
             group.n_baseline_cells.nunique() != 1
             or int(group.n_baseline_cells.iloc[0]) != baseline_count
         ):
-            raise ValueError("Baseline cell count differs from A data")
+            raise ValueError("Baseline cell count differs from the input data")
         library_size = group.library_size.iloc[0]
         if library_size <= 0 or group.library_size.nunique() != 1:
             raise ValueError("Invalid library size")
@@ -218,7 +218,7 @@ def main(data, prediction):
                 validate="many_to_one",
             )
         else:
-            raise ValueError("Unknown C baseline")
+            raise ValueError("Unknown baseline method")
         parts.append(comparison)
     full = pd.concat(parts, ignore_index=True)
     scores = score_vectors(full)

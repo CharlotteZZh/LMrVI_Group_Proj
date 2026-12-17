@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/lmrvi_final/main")
     parser.add_argument(
         "--reference-mask", type=Path,
-        help="Use Person A's labelled vanilla-MrVI NetCDF mask, if supplied.",
+        help="Use the labelled vanilla-MrVI NetCDF mask, if supplied.",
     )
     parser.add_argument("--score-batch-size", type=int, default=64)
     args = parser.parse_args()

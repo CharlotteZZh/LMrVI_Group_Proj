@@ -1,4 +1,4 @@
-"""Export Person B's held-out profiles from the selected training checkpoint."""
+"""Export LMrVI's held-out profiles from the selected training checkpoint."""
 
 from __future__ import annotations
 

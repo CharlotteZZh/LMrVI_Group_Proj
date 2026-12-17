@@ -2,7 +2,7 @@
 
 These functions analyse a fitted model; they do not fit parameters or inspect
 held-out expression.  Variance shares and normalized pseudobulks use explicit
-conventions so that Person C can compare like with like.
+conventions so that the evaluation can compare like with like.
 """
 
 from __future__ import annotations
@@ -215,7 +215,7 @@ def decompose(
     summed over z-space dimensions. Samples have equal weight; this is neither
     donor-balanced nor a Cartesian expansion into unseen donor/day pairs.
 
-    Pass Person A's labelled vanilla-MrVI mask for exact mask reuse. Its row and
+    Pass the labelled vanilla-MrVI mask for exact mask reuse. Its row and
     column orders may differ: labels are aligned explicitly. Missing, duplicate,
     or non-Boolean mask entries raise. Without a supplied mask, the inherited
     MrVI ``get_outlier_cell_sample_pairs`` routine is run on the full registered
@@ -418,7 +418,7 @@ def predict_heldout(
     to sum to one. The same mixture/scale is used for target and baseline.
 
     Return a long table of **mean normalized expected counts per baseline cell
-    within cell type**, not an estimated total count pseudobulk. Person C must
+    within cell type**, not an estimated total count pseudobulk. The evaluation must
     compare against the mean of per-cell normalized observed counts on the same
     modeled genes: ``mean_i(library_size * x_i / sum_genes(x_i))`` within cell
     type. Normalizing a sum of raw counts instead would weight deeper cells

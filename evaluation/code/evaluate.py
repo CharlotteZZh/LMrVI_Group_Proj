@@ -622,7 +622,7 @@ def main(data, out, results=None, normalization="cell_mean"):
                 ),
                 "gene_panel": "supplied 2000 HVGs",
                 "minimum_cells": MIN_CELLS,
-                "reason": "Match the mean normalized expected counts in the updated B prediction code.",
+                "reason": "Match the mean normalized expected counts in the updated LMrVI prediction code.",
             },
             indent=2,
         )

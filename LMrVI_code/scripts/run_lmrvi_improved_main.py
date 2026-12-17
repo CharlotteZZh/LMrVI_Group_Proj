@@ -1,15 +1,15 @@
-"""Real-data LMrVI at lambda = 1, averaged over 3 seeds, plus the files C needs.
+"""Real-data LMrVI at lambda = 1, averaged over 3 seeds, plus the files the evaluation needs.
 
 Usage (from the project folder, with lmrvi-env active; run run_lmrvi_improved.py first):
     python LMrVI_code/scripts/run_lmrvi_improved_main.py
 
-Follows Miranda's final pipeline (training cells of data/main.h5ad only, 25 epochs,
+Follows the earlier final pipeline (training cells of data/main.h5ad only, 25 epochs,
 batch 512, admissibility mask from a vanilla MrVI fitted on the same training cells,
 predict_heldout() for the 4 test samples), with two changes:
   - lambda = 1 instead of 0.1, and 3 seeds (0-2) whose outputs are averaged;
   - centered scoring of c (see run_lmrvi_improved.py).
 
-Writes (final, for C and the report):
+Writes (final, for the evaluation and the report):
   results/tables/lmrvi_split_main.csv          per-cell split, real data (Decision 1 format)
   results/tables/lmrvi_split_synth.csv         the same for the fake data (3-seed average)
   results/tables/lmrvi_split_null.csv          the same for the null data

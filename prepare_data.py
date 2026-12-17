@@ -10,7 +10,7 @@ Usage (from the project folder, with lmrvi-env active):
 The raw file is challenge_pbmc_cellxgene_230223.h5ad (Lindeboom et al. 2024, COVID-19 Cell Atlas /
 Human Cell Atlas Data Portal); put it in data/. The data/ folder is not on GitHub (files too big).
 
-main   (Person A, "Real data" in the team to-do list)
+main   (real data)
   1. One sample = one donor x day (77 samples: 16 donors, 6 time points D-1..D28, some visits missing).
   2. Mark held-out samples (split = train / val / test).
   3. Subsample to ~50,000 cells, evenly per sample (small samples keep all their cells).
@@ -25,7 +25,7 @@ pilot
   evenly per sample. Same genes, columns and split labels as main.h5ad; these donors include
   val/test samples, so predict_heldout() can be tested on the pilot too.
 
-synth  (Decision 2 in the team to-do list)
+synth  (synthetic benchmark)
   synth.h5ad = planted effects (log2 fold change 1), synth_half.h5ad = all effects halved
   (log2 fold change 0.5), null.h5ad = same shuffle, nothing planted.
   1. Take the baseline (D-1) cells and assign them AT RANDOM to 12 fake donors x 3 visits,

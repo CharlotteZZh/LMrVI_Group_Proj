@@ -440,7 +440,7 @@ def make_plots(common, frames, obs, a, b, ids, summary, adir, fig):
     f.colorbar(sc, cax=cax, label="Share (common scale)")
     f.suptitle(
         (
-            "Real data: training cells on A's shared UMAP\nDifferent counterfactual "
+            "Real data: training cells on MrVI's shared UMAP\nDifferent counterfactual "
             "sample counts; descriptive comparison"
         )
     )

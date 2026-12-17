@@ -14,7 +14,7 @@ across patients), and from **patient-specific change over time**. We compare fou
 | **MrVI** + post-hoc split | Vanilla MrVI; each cell's counterfactual representations are regressed on donor + day (Type II sums of squares) | `mrvi_analysis.py` (Aim 1) |
 | **LMrVI** | MrVI extended with three additive latent effects: patient `a`, shared time `b`, patient-by-time `c` (with a penalty λ on `c`) | `LMrVI_code/` (Aim 2) |
 | **LMrVI c = 0** | Ablation of LMrVI without the patient-specific term | `LMrVI_code/` |
-| **Pseudobulk LMM** | Per-cell-type pseudobulk with a random-intercept mixed model (non-deep baseline) | `C_code/` (Aim 3) |
+| **Pseudobulk LMM** | Per-cell-type pseudobulk with a random-intercept mixed model (non-deep baseline) | `evaluation/` (Aim 3) |
 
 All four are scored on (1) a synthetic benchmark with planted patient, time and patient-specific
 effects plus a null dataset, (2) held-out test samples (predicting expression at an unseen visit), and
@@ -31,14 +31,14 @@ mrvi_analysis.py           vanilla MrVI training, per-cell split, UMAP maps, DE
 LMrVI_code/                the LMrVI model and its experiments
   lmrvi/                     the LMrVI Python package (model, training, scoring)
   scripts/                   command-line experiments (validation, benchmarks, final runs, time models)
-  B1_vanilla_mrvi.ipynb      walkthrough: vanilla MrVI on the pilot data
-  B2_lmrvi.ipynb             walkthrough: building and fitting LMrVI on the pilot data
-C_code/                    evaluation of all four methods
+  vanilla_mrvi_walkthrough.ipynb  walkthrough: vanilla MrVI on the pilot data
+  lmrvi_walkthrough.ipynb         walkthrough: building and fitting LMrVI on the pilot data
+evaluation/                evaluation of all four methods
   code/                      evaluation scripts and unit tests
   figures/                   evaluation figures used in the report
   tables/                    evaluation tables (benchmark AUCs, held-out scores, real-data agreement)
 results/
-  tables/                  MrVI and LMrVI output tables (inputs to C_code)
+  tables/                  MrVI and LMrVI output tables (inputs to evaluation)
     lmrvi_time_holdout/      continuous-time LMrVI on held-out visits
   figures/                 MrVI and LMrVI figures
 requirements.txt           pinned Python dependencies
@@ -95,10 +95,10 @@ python prepare_data.py main                        # raw file -> data/main.h5ad
 python prepare_data.py pilot                       # -> data/pilot.h5ad
 python mrvi_analysis.py train pilot --max-epochs 5 # MrVI on the pilot data
 python mrvi_analysis.py split pilot                # per-cell split -> results/tables/split_pilot.csv
-python -m unittest discover -s C_code/code -p "test_*.py"   # evaluation unit tests (17 tests, no data needed)
+python -m unittest discover -s evaluation/code -p "test_*.py"   # evaluation unit tests (17 tests, no data needed)
 ```
 
-`LMrVI_code/B2_lmrvi.ipynb` fits LMrVI on the pilot data step by step (open it from `LMrVI_code/`
+`LMrVI_code/lmrvi_walkthrough.ipynb` fits LMrVI on the pilot data step by step (open it from `LMrVI_code/`
 with `LMrVI_code/pilot.h5ad` linked as in Section 5.2).
 
 ## 5. Reproducing the results in the report
@@ -208,22 +208,22 @@ day × donor × cell type × method with `level_pearson`, `level_mae`, `change_p
 Needs `data/*.h5ad` and the MrVI and LMrVI tables in `results/tables/` (Sections 5.1-5.2).
 
 ```bash
-python C_code/code/run_analysis.py --data data --project .     # ~2 min
+python evaluation/code/run_analysis.py --data data --project .     # ~2 min
 ```
 
-`run_analysis.py` copies the MrVI and LMrVI tables into `C_code/` (`inputs_A/`, `inputs_B/`), records their
-SHA-256 checksums in `C_code/tables/run_inputs.json`, then runs:
+`run_analysis.py` copies the MrVI and LMrVI tables into `evaluation/` (`inputs_A/`, `inputs_B/`), records their
+SHA-256 checksums in `evaluation/tables/run_inputs.json`, then runs:
 
 | Script | What it does |
 |---|---|
 | `evaluate.py --data --results --out --normalization` | Pseudobulk per sample × cell type (`--normalization cell_mean` (default) or `pooled_counts`), random-intercept mixed model (Pseudobulk LMM), and the synthetic benchmark for MrVI (AUROC per planted effect, 300 bootstrap resamples, seed 4480; null false-positive rates) |
 | `complete_c.py --data --a --b` (MrVI and LMrVI table folders) | Same benchmark for all four methods, paired LMrVI-vs-other differences, real-data per-cell and per-cell-type agreement of MrVI and LMrVI, figures |
 | `score_heldout.py --data --predictions` | Scores held-out test-sample predictions (expression level and change from baseline) for all methods |
-| `test_*.py` | Unit tests: `python -m unittest discover -s C_code/code -p "test_*.py"` |
+| `test_*.py` | Unit tests: `python -m unittest discover -s evaluation/code -p "test_*.py"` |
 
-Outputs: tables in `C_code/tables/` (listed below) and figures in `C_code/figures/`.
+Outputs: tables in `evaluation/tables/` (listed below) and figures in `evaluation/figures/`.
 
-| Table (in `C_code/tables/`) | Content |
+| Table (in `evaluation/tables/`) | Content |
 |---|---|
 | `benchmark_common_coverage.csv` | Main synthetic benchmark: AUROC (95% bootstrap CI) and false-positive rates per method × effect, on cells scored by every method (`figures/benchmark_four_methods.png`) |
 | `benchmark_all_available.csv`, `benchmark_available.csv`, `benchmark_sample_count_matched.csv`, `benchmark_label_coverage.csv` | Sensitivity versions (all scored cells, matched admissible-sample counts) and label coverage |
@@ -248,8 +248,8 @@ was also made compatible with Python 3.10.
 |---|---|
 | `results/tables/` | `qc_*.csv` (QC), `split_*.csv` / `umap_main.csv` / `celltype_summary_main.csv` / `de_genes_main.csv` (MrVI), `lmrvi_*` (LMrVI), `lmrvi_time_holdout/` (continuous time) |
 | `results/figures/` | `umap_shares_main.png`, `celltype_shares_main.png`, `de_top_genes_main.png` (MrVI); `lmrvi_umap_shares_main.png`, `lmrvi_celltype_shares_main.png` (LMrVI); `lmrvi_plate_diagram.png/.pdf` (LMrVI plate diagram) |
-| `C_code/tables/` | Evaluation tables (Section 5.3) |
-| `C_code/figures/` | `benchmark_four_methods.png` (synthetic AUROC), `heldout.png`, `heldout_four_methods.png` (held-out prediction), `real_shared_umap.png`, `real_celltype_comparison.png`, `real_percell_density.png`, `mixed_real_shares.png` (real data) |
+| `evaluation/tables/` | Evaluation tables (Section 5.3) |
+| `evaluation/figures/` | `benchmark_four_methods.png` (synthetic AUROC), `heldout.png`, `heldout_four_methods.png` (held-out prediction), `real_shared_umap.png`, `real_celltype_comparison.png`, `real_percell_density.png`, `mixed_real_shares.png` (real data) |
 
 Not on GitHub because of size (regenerated by the commands above): `data/`, MrVI checkpoints in
 `results/models/`, and LMrVI fits in `LMrVI_code/outputs/`.

@@ -1,4 +1,4 @@
-"""Verify and package the Person B files needed for Person C's evaluation."""
+"""Verify and package the LMrVI files needed for the evaluation."""
 
 import argparse
 import hashlib
@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
-README = """Person C handoff | Longitudinal MrVI
+README = """Evaluation handoff | Longitudinal MrVI
 
 The full fits and c = 0 ablations use lambda = 0.1, 25 epochs, seed 0 and
 batch size 512. The main fit is the selected training-only checkpoint.
@@ -29,7 +29,7 @@ Admissibility masks
   the corresponding c = 0 fit. Reuse the exact mask in masks/ for any
   matched MrVI post-hoc scores for that dataset. By default the main mask
   comes from a local vanilla MrVI reference on the same training cells.
-  Coordinate with Person A before computing per-cell agreement.
+  Use the same vanilla-MrVI mask before computing per-cell agreement.
   If the scores already use a different mask, recompute one side so both
   methods use an identical labelled mask. See run_settings/main_run.json
   for the provenance of the packaged main mask.
@@ -45,7 +45,7 @@ Test predictions
   change subtract the donor's observed D-1 mean at the same scale.
   Use test_prediction_support.csv for baseline cell counts and coverage.
   The predictions use only sample IDs and fitted training-baseline cells.
-  Person C evaluates them against the held-out expression.
+  The evaluation scores them against the held-out expression.
 
 Maps
   The three panels share one train-only UMAP and a 0 to 1 color scale.
@@ -154,7 +154,7 @@ def main():
         "files": {name: {"sha256": digest(file), "bytes": file.stat().st_size}
                   for name, file in members.items()},
     }
-    destination = base / "person_c_handoff.zip"
+    destination = base / "evaluation_handoff.zip"
     with tempfile.TemporaryDirectory(dir=base) as staging:
         archive_path = Path(staging) / destination.name
         with ZipFile(archive_path, "w", compression=ZIP_DEFLATED) as archive:

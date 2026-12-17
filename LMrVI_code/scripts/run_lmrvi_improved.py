@@ -3,7 +3,7 @@
 Usage (from the project folder, with lmrvi-env active):
     python LMrVI_code/scripts/run_lmrvi_improved.py
 
-Fix 1  lambda = 1 instead of 0.1 (same 25 epochs, batch 512 as Miranda's final runs).
+Fix 1  lambda = 1 instead of 0.1 (same 25 epochs, batch 512 as the earlier final runs).
 Fix 2  "centered" scoring of c, no retraining. For each cell, c's counterfactuals
        over the admissible samples are split, like a two-way ANOVA, into
          c = intercept + donor part + day part + interaction.
@@ -13,10 +13,10 @@ Fix 2  "centered" scoring of c, no retraining. For each cell, c's counterfactual
          var_time     = Var(b + c_day)
          var_specific = Var(c_interaction)
        (variance across admissible samples, ddof=0, summed over latent dims, as in
-       Miranda's decompose()).
+       decompose() in lmrvi/analysis.py).
 
 Every model, including vanilla MrVI, uses the same admissibility mask (from our
-vanilla MrVI models in results/models/) and Miranda's score_recovery(), so all rows
+vanilla MrVI models in results/models/) and score_recovery() in lmrvi/recovery.py, so all rows
 of the output table are directly comparable. Seeds 0-2, scored one by one and as an
 ensemble (each cell's variances averaged over the 3 seeds).
 
