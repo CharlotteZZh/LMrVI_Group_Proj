@@ -1,12 +1,16 @@
-"""Real-data LMrVI at lambda = 1, averaged over 3 seeds, plus the files the evaluation needs.
+"""Final LMrVI: lambda = 1 plus temporal smoothness, averaged over 3 seeds, plus the evaluation inputs.
 
-Usage (from the project folder, with lmrvi-env active; run run_lmrvi_improved.py first):
+Usage (from the project root folder, with lmrvi-env active; run run_lmrvi_improved.py and
+run_lmrvi_ordered.py first):
     python 2_lmrvi/scripts/run_lmrvi_improved_main.py
 
 Follows the earlier final pipeline (training cells of data/main.h5ad only, 25 epochs,
 batch 512, admissibility mask from a vanilla MrVI fitted on the same training cells,
-predict_heldout() for the 4 test samples), with two changes:
+predict_heldout() for the 4 test samples), with three changes:
   - lambda = 1 instead of 0.1, and 3 seeds (0-2) whose outputs are averaged;
+  - visit order: a smoothness penalty (TEMPORAL = 1) on the shared visit effect b across
+    visits, scaled by elapsed days (selected on the synthetic benchmark, run_lmrvi_ordered.py;
+    TEMPORAL = 0 reproduces the earlier model without visit order);
   - centered scoring of c (see run_lmrvi_improved.py).
 
 Writes (final, for the evaluation and the report):
@@ -29,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
-for p in (ROOT, ROOT / "scripts", PROJECT):
+for p in (ROOT, ROOT / "scripts", PROJECT / "1_data_and_mrvi"):
     sys.path.insert(0, str(p))
 for name, value in {"JAX_PLATFORMS": "cpu", "NUMBA_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
                     "OPENBLAS_NUM_THREADS": "1"}.items():
@@ -49,6 +53,8 @@ OUT = IMPROVED / "main"
 TABLES, FIGURES = PROJECT / "results" / "tables", PROJECT / "results" / "figures"
 MAIN = PROJECT / "data" / "main.h5ad"
 LAMBDA, EPOCHS, BATCH = 1.0, 25, 512
+TEMPORAL = 1.0          # temporal smoothness of b across ordered visits
+ORDERED = ROOT / "outputs" / "ordered"
 MAIN_SEEDS = SEEDS      # 3 seeds, same as the fake data
 VARS = ["var_patient", "var_time", "var_specific"]
 
@@ -68,8 +74,8 @@ def average(tables: list[pd.DataFrame], n_adm: pd.Series | None = None) -> pd.Da
 def export_fake_data() -> None:
     for ds in ("synth", "null"):
         mask = pd.read_pickle(IMPROVED / ds / "mrvi_mask.pkl")
-        for variant, scoring, prefix in (("full_lambda1", "centered", "lmrvi"), ("c_zero_lambda1", "original", "lmrvi_c0")):
-            parts = [pd.read_csv(IMPROVED / ds / f"{variant}_seed{s}" / f"split_{scoring}.csv", dtype={"cell_id": str})
+        for variant, prefix in (("smooth1", "lmrvi"), ("smooth1_c0", "lmrvi_c0")):
+            parts = [pd.read_csv(ORDERED / ds / f"{variant}_seed{s}" / "split_centered.csv", dtype={"cell_id": str})
                      for s in SEEDS]
             average(parts, mask.sum(axis=1)).to_csv(TABLES / f"{prefix}_split_{ds}.csv", index=False)
 
@@ -91,11 +97,11 @@ def main() -> None:
 
     splits, preds = [], []
     for seed in MAIN_SEEDS:
-        run_dir = OUT / f"lambda1_seed{seed}"
+        run_dir = OUT / f"lambda1_smooth{TEMPORAL:g}_seed{seed}"
         split_path, pred_path = run_dir / "split_centered.csv", run_dir / "test_predictions.csv.gz"
         if not (split_path.is_file() and pred_path.is_file()):
             model = fit_model(train, run_dir, epochs=EPOCHS, seed=seed, batch_size=BATCH,
-                              specific_penalty=LAMBDA, baseline_day="D-1")
+                              specific_penalty=LAMBDA, baseline_day="D-1", temporal_penalty=TEMPORAL)
             if not split_path.is_file():
                 centered_scores(model, mask).to_csv(split_path, index=False)
             if not pred_path.is_file():
@@ -135,7 +141,7 @@ def main() -> None:
     summary.round(4).to_csv(TABLES / "lmrvi_celltype_summary_main.csv")
     with plt.rc_context(ma.MAPS_STYLE):
         ma.plot_umaps(xy, s, cell_type, ok, "main", FIGURES / "lmrvi_umap_shares_main.png",
-                      title="LMrVI learned split on main.h5ad (λ = 1, 3 seeds; each panel has its own colour scale)")
+                      title="LMrVI learned split on main.h5ad (λ = 1, temporal smoothness 1, 3 seeds; each panel has its own colour scale)")
         ma.plot_celltypes(summary, FIGURES / "lmrvi_celltype_shares_main.png",
                           title=f"Mean LMrVI shares by cell type (types with ≥{ma.MIN_CELLS_TYPE} cells; sorted by time share)")
     print("mean shares:", s[["share_patient", "share_time", "share_specific"]].mean().round(3).to_dict())

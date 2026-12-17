@@ -133,8 +133,9 @@ EQUATIONS = (
     r"$b_n(\tau) = (1-w)\, f_b(u_n, \beta_{t^-}) + w\, f_b(u_n, \beta_{t^+})$,  "
     r"$w = \frac{\tau-\tau_{t^-}}{\tau_{t^+}-\tau_{t^-}}$" "\n"
     r"Objective (minimized):  $-\log p(x_n \mid z_n, p_n) + \mathrm{KL}(q_\phi(u_n)\,\|\,p(u_n))"
-    r" - \log \mathcal{N}(\varepsilon_n; 0, I) + \lambda \|c_n\|^2$"
-    r"   [$+\ \eta\,$temporal smoothness of $b$ $+\ \omega\,$random walk on $c$ across visits]"
+    r" - \log \mathcal{N}(\varepsilon_n; 0, I) + \lambda \|c_n\|^2"
+    r" + \eta\, \mathrm{mean}_t \frac{\|b(u_n, \beta_{t+1}) - b(u_n, \beta_t)\|^2}{\tau_{t+1} - \tau_t}$"
+    r"   (final: $\lambda = 1,\ \eta = 1$)"
 )
 
 

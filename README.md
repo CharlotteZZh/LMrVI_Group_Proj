@@ -141,27 +141,30 @@ for f in main pilot synth synth_half null; do ln -sf ../data/$f.h5ad 2_lmrvi/$f.
 ```
 
 **How visits are used.** The shared visit effect `b` is fixed at 0 at the baseline visit (`D-1` for real
-data, `V1` for synthetic data). When time is needed, visit labels are converted to numbers (`D-1` → −1,
-`D3` → 3, …, `D28` → 28), so visits are ordered by time, not alphabetically, and elapsed days are counted
-from baseline (for labels without a number, such as `V1`, give a numeric column through `LMrVI(time_key="day_num")`,
-or `--time-key` in `run_lmrvi_time_holdout.py`). The final runs use `time_mode="discrete"`: each later visit gets its own learned effect
-relative to baseline. Visit order and elapsed days are used by the continuous-time modes
-(`linear`, `interpolate`) and by the temporal-smoothness and random-walk penalties.
+data, `V1` for synthetic data). Visit labels are converted to numbers (`D-1` → −1, `D3` → 3, …, `D28` → 28;
+synthetic visits use the numeric `day_num` column, 1–3), so visits are ordered by time, not alphabetically,
+and elapsed days are counted from baseline. The final model uses visit order through a **temporal
+smoothness penalty** (`temporal_penalty = 1`): the shared visit effect `b` must change gradually between
+consecutive visits, measured per elapsed day. The other order-aware options are the random-walk penalty on
+each donor's `c` (`walk_penalty`) and the continuous-time modes (`time_mode = "linear"` or `"interpolate"`).
 
-**Final LMrVI results (used in the report):** λ = 1, 25 epochs, batch size 512, averaged over seeds 0-2.
+**Final LMrVI (used in the report):** λ = 1, temporal smoothness 1, 25 epochs, batch size 512, averaged over
+seeds 0-2. Run in this order:
 
 ```bash
-python 2_lmrvi/scripts/run_lmrvi_improved.py       # synthetic + null benchmarks, λ = 0.1 vs 1, centered scoring
-python 2_lmrvi/scripts/run_lmrvi_improved_main.py  # real data, 3 seeds, held-out test predictions
+python 2_lmrvi/scripts/run_lmrvi_improved.py       # synthetic + null: λ = 0.1 vs 1, original vs centered scoring
+python 2_lmrvi/scripts/run_lmrvi_ordered.py        # synthetic + null: with vs without visit order (selects the final model)
+python 2_lmrvi/scripts/run_lmrvi_improved_main.py  # final model on real data, 3 seeds, held-out test predictions
 ```
 
 These need the vanilla MrVI models from 5.1 (they reuse its admissibility mask) and write:
 
 | File (in `results/`) | Content |
 |---|---|
-| `tables/lmrvi_improvement_metrics.csv` | Benchmark AUROC / false-positive rates for MrVI, LMrVI λ = 0.1, λ = 1 and c = 0, original vs centered scoring, per seed and 3-seed ensemble |
-| `tables/lmrvi_split_{main,synth,null}.csv` | LMrVI per-cell split (same columns as MrVI's `split_*.csv`) |
-| `tables/lmrvi_c0_split_{synth,null}.csv` | c = 0 ablation |
+| `tables/lmrvi_improvement_metrics.csv` | Benchmark AUROC / false-positive rates for MrVI, LMrVI λ = 0.1, λ = 1 and c = 0 (no visit order), original vs centered scoring, per seed and 3-seed ensemble |
+| `tables/lmrvi_ordered_metrics.csv` | Same benchmark for λ = 1 without visit order (`discrete`), with a random walk on `c` (`walk10`), with temporal smoothness of `b` (`smooth1`, selected), both (`walk10_smooth1`), and the c = 0 ablation of `smooth1` |
+| `tables/lmrvi_split_{main,synth,null}.csv` | Final LMrVI per-cell split (same columns as MrVI's `split_*.csv`) |
+| `tables/lmrvi_c0_split_{synth,null}.csv` | c = 0 ablation of the final model |
 | `tables/lmrvi_test_predictions.csv.gz` | Predicted expression for the 4 held-out test samples |
 | `tables/lmrvi_celltype_summary_main.csv`, `figures/lmrvi_umap_shares_main.png`, `figures/lmrvi_celltype_shares_main.png` | Real-data summaries on MrVI's UMAP layout |
 
