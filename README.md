@@ -159,6 +159,9 @@ Scoring ("centered"): LMrVI's `c` counterfactuals are split ANOVA-style into don
 parts; the donor part counts as patient, the day part as time, and only the interaction as
 patient-specific change (details in the docstring of `run_lmrvi_improved.py`).
 
+**Plate diagram** of LMrVI's generative and inference process (no data needed):
+`python LMrVI_code/scripts/plot_plate_diagram.py` → `results/figures/lmrvi_plate_diagram.png` and `.pdf`.
+
 **Development runs (λ selection and earlier λ = 0.1 results, documented for completeness):**
 
 | Script | Purpose |
@@ -242,7 +245,7 @@ was also made compatible with Python 3.10.
 | Folder | Files |
 |---|---|
 | `results/tables/` | `qc_*.csv` (QC), `split_*.csv` / `umap_main.csv` / `celltype_summary_main.csv` / `de_genes_main.csv` (MrVI), `lmrvi_*` (LMrVI), `lmrvi_time_holdout/` (continuous time) |
-| `results/figures/` | `umap_shares_main.png`, `celltype_shares_main.png`, `de_top_genes_main.png` (MrVI); `lmrvi_umap_shares_main.png`, `lmrvi_celltype_shares_main.png` (LMrVI) |
+| `results/figures/` | `umap_shares_main.png`, `celltype_shares_main.png`, `de_top_genes_main.png` (MrVI); `lmrvi_umap_shares_main.png`, `lmrvi_celltype_shares_main.png` (LMrVI); `lmrvi_plate_diagram.png/.pdf` (LMrVI plate diagram) |
 | `C_code/tables/` | Evaluation tables (Section 5.3) |
 | `C_code/figures/` | `benchmark_four_methods.png` (synthetic AUROC), `heldout.png`, `heldout_four_methods.png` (held-out prediction), `real_shared_umap.png`, `real_celltype_comparison.png`, `real_percell_density.png`, `mixed_real_shares.png` (real data) |
 
