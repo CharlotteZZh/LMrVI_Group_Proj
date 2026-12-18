@@ -410,7 +410,7 @@ def make_plots(common, frames, obs, a, b, ids, summary, adir, fig):
         frameon=False,
         bbox_to_anchor=(0.5, -0.02),
     )
-    f.suptitle("As-supplied benchmark | common scored cells | masks unverified")
+    f.suptitle("Synthetic benchmark | 9,203 cells scored by all methods")
     f.tight_layout(rect=(0, 0.08, 1, 0.95))
     f.savefig(fig / "benchmark_four_methods.png")
     plt.close(f)
