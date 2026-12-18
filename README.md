@@ -4,6 +4,8 @@ BMCS 4480 final project, Fall 2026.
 
 Public repository: https://github.com/CharlotteZZh/LMrVI_Group_Proj
 
+Final report: [`FinalProjectReport.pdf`](FinalProjectReport.pdf)
+
 MrVI (Boyeau et al., *Nature Methods* 2025) learns how each cell would look in every sample, but it treats
 each donor-by-visit sample as one unordered label. Our project asks, for every cell, how much of that
 sample-to-sample variation comes from **who the patient is**, from **when the sample was taken** (shared
