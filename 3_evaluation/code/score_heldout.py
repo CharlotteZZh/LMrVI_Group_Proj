@@ -305,7 +305,7 @@ def make_heldout_plot(d):
     for ax, metric, title in zip(
         axes,
         ["level_r", "change_r"],
-        ["Expression level", "Native predicted change from D-1"],
+        ["Expression level", "Change from D-1"],
     ):
         for method_index, (method, color) in enumerate(zip(methods, colors)):
             for sample_index, sample in enumerate(samples):
@@ -334,7 +334,7 @@ def make_heldout_plot(d):
         frameon=False,
         fontsize=8,
     )
-    fig.suptitle("Held-out prediction | four test donors | identical 40 test strata")
+    fig.suptitle("Held-out prediction | four test samples | 40 common groups")
     fig.tight_layout(rect=(0, 0.08, 1, 0.94))
     fig.savefig(ROOT / "figures/heldout_four_methods.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
