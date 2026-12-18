@@ -1,10 +1,9 @@
 {
-  "semi_synthetic_four_methods": "computed_as_supplied_with_mask_caveat",
+  "semi_synthetic_four_methods": "computed on the 9,203 cells scored by every method, with donor-bootstrap CIs and paired differences",
   "ablation": "computed",
-  "real_data_agreement": "computed_train_cells_only",
-  "heldout_C_baselines": "completed_previous_frozen_run",
+  "real_data_agreement": "computed on training cells",
+  "heldout_baselines": "computed (nearest visit, same-day mean, pseudobulk LMM)",
   "heldout_LMrVI": "completed; 92 prediction groups validated, 40 common groups scored",
-  "mask_identity": "not_verified; counts differ",
-  "B_training_lambda_and_leakage_provenance": "not_supplied",
+  "admissible_sample_counts": "equal for every synthetic and null cell; differ on real data (MrVI 77 vs LMrVI 71 samples)",
   "heldout_change_definition": "primary: own predicted follow-up minus own predicted baseline; earlier observed-baseline-anchored metric retained separately"
 }

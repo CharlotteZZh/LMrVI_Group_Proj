@@ -349,13 +349,19 @@ def main(data, bdir, adir=None):
     pd.DataFrame(qa).to_csv(t / "b_table_validation.csv", index=False)
     (t / "b_input_sha256.json").write_text(json.dumps(hashes, indent=2))
     status = {
-        "semi_synthetic_four_methods": "computed_as_supplied_with_mask_caveat",
+        "semi_synthetic_four_methods": (
+            f"computed on the {len(sid):,} cells scored by every method, "
+            "with donor-bootstrap CIs and paired differences"
+        ),
         "ablation": "computed",
-        "real_data_agreement": "computed_train_cells_only",
-        "heldout_C_baselines": "completed_previous_frozen_run",
-        "heldout_LMrVI": "pending score_heldout.py; actual prediction file is provided separately",
-        "mask_identity": "not_verified; counts differ",
-        "B_training_lambda_and_leakage_provenance": "not_supplied",
+        "real_data_agreement": "computed on training cells",
+        "heldout_baselines": "computed (nearest visit, same-day mean, pseudobulk LMM)",
+        "heldout_LMrVI": "pending score_heldout.py",
+        "admissible_sample_counts": (
+            "equal for every synthetic and null cell; differ on real data "
+            f"(MrVI {int(a.n_admissible.max())} vs LMrVI "
+            f"{int(b.n_admissible_samples.max())} samples)"
+        ),
     }
     (t / "completion_status.json").write_text(json.dumps(status, indent=2))
     make_plots(common, frames, obs, a, b, ids, summary, adir, fig)
